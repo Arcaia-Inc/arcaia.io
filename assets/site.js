@@ -14,7 +14,11 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // Links to the old site's sections still land in the right place.
-const moved = { "#demo": "demo.html", "#team": "company.html#founders", "#faq": "demo.html#faq", "#inside": "product.html", "#tour": "#try" };
+const moved = {
+  "#demo": "demo.html", "#team": "company.html#founders", "#faq": "demo.html#faq", "#inside": "product.html", "#tour": "#try",
+  // sections that left the home page in the November 2026 redesign
+  "#people": "company.html#founders", "#why": "product.html", "#workspace": "product.html",
+};
 if (page === "index" && moved[location.hash]) location.replace(moved[location.hash]);
 
 // A number moving smoothly to its new value.
