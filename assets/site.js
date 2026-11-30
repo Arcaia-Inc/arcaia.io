@@ -87,6 +87,8 @@ if (menuButton) {
     header.classList.toggle("open", open);
     document.body.classList.toggle("menu-open", open);
     menuButton.setAttribute("aria-expanded", String(open));
+    // While the sheet is open, the page behind it can't be reached by Tab or by a screen reader.
+    for (const el of $$("main, footer")) el.inert = open;
   };
   menuButton.addEventListener("click", () => setMenu(!header.classList.contains("open")));
   $("#site-nav").addEventListener("click", (event) => {

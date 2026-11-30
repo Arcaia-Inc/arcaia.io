@@ -1,0 +1,243 @@
+/* Arcaia website (the company) for Sparki (its first product): the one stylesheet every page uses.
+
+   The look: white and calm. Flat surfaces, modest type with a lot of air, espresso for words and buttons, and
+   terracotta kept rare, like the dot. One graphic, the dotted arcs rising from a single dot, behind the opening
+   panel and again in the dark closing panel. No photographs and no pictures of the product: what Sparki does is
+   shown in small drawn cards, with a fictional sample case.
+
+   Colors and type follow the Brand Identity Packet; the logo files in assets/brand are the packet's own files
+   (place them, never redraw or retype). Fonts are served from this site.
+
+   Order of this file: values, base, type, buttons, header, sections, the panel and its arcs, the closing panel,
+   footer, long text, movement. Each page's own pieces follow under their own headings. */
+
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-Variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/SpaceGrotesk-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* ---------------- values ---------------- */
+:root {
+  --white: #ffffff;
+  --ivory: #f6efe3;
+  --paper: #fbf7f1;
+  --sand: #ebdcc6;
+  --stone: #dcd4c8;
+  --line: #e9e2d8;
+  --line-2: #dcd2c4;
+  --ink: #2b2017;
+  --ink-2: #54483e;   /* 8.6:1 on white */
+  --ink-3: #76685a;   /* 5.4:1 on white */
+  --terra: #c15b3b;
+  --terra-text: #a3482b; /* terracotta dark enough to read as text */
+  --go: #3f6845;
+  --go-soft: #e1ebdf;
+  --dark: #1c140e;    /* the closing panel */
+  --sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --wrap: 1240px;
+  --gut: clamp(20px, 5.2vw, 80px);
+  --edge: clamp(8px, 1.2vw, 16px);     /* how far a panel stands from the window's edge */
+  --sec: clamp(64px, 8.4vw, 112px);    /* the air above and below a section */
+  --margin: 280px;                     /* the left margin that holds a section's label */
+  --head: 76px;
+  --r-panel: clamp(22px, 2.2vw, 28px);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* ---------------- base ---------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head) + 16px); }
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ol, ul { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; border-radius: 4px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+.skip:focus { top: 12px; }
+.wrap { max-width: calc(var(--wrap) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
+.nowrap { white-space: nowrap; }
+
+/* ---------------- type ---------------- */
+h1, h2, h3, h4 { color: var(--ink); }
+h1, .h1 { font-size: clamp(40px, 4.6vw, 62px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; }
+h2, .h2 { font-size: clamp(30px, 3.2vw, 42px); font-weight: 800; letter-spacing: -0.036em; line-height: 1.08; }
+h3, .h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+p { color: var(--ink-2); }
+.lede { font-size: clamp(17.5px, 1.4vw, 19px); line-height: 1.55; max-width: 30em; }
+/* The small spaced-out label. With .dot it carries the terracotta dot: the start of a section. */
+.label { font-family: var(--grotesk); font-size: 11.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); line-height: 1.4; }
+.label.dot::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--terra); margin-right: 12px; vertical-align: 1px; }
+.link { font-size: 15.5px; font-weight: 700; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.link span { display: inline-block; transition: transform 0.3s var(--ease); }
+.link:hover span { transform: translateX(3px); }
+
+/* ---------------- buttons ---------------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-weight: 600; font-size: 15.5px; letter-spacing: -0.005em; line-height: 1; padding: 17px 24px; border-radius: 999px; white-space: nowrap; transition: background-color 0.2s, box-shadow 0.2s, color 0.2s; }
+.btn .arr { transition: transform 0.3s var(--ease); }
+.btn:hover .arr { transform: translateX(4px); }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-dark:hover { background: #45362a; }
+.btn-line { box-shadow: inset 0 0 0 1.5px rgba(43, 32, 23, 0.28); color: var(--ink); }
+.btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-light { background: #fff; color: var(--ink); }
+.btn-light:hover { background: var(--ivory); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+
+/* ---------------- header ---------------- */
+header.site { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.94); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
+.bar { height: var(--head); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { flex: none; display: block; padding: 6px 0; }
+.brand img { width: 122px; height: 36px; }
+nav.main { display: flex; align-items: center; gap: 36px; font-size: 15px; font-weight: 600; }
+nav.main a:not(.btn) { color: var(--ink-2); padding: 8px 0; transition: color 0.2s; }
+nav.main a:not(.btn):hover, nav.main a[aria-current="page"]:not(.btn) { color: var(--ink); }
+nav.main a[aria-current="page"]:not(.btn) { box-shadow: 0 1.5px 0 var(--ink); }
+nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
+.cta-m { display: none; }
+.menu { display: none; flex: none; width: 44px; height: 44px; margin-right: -10px; position: relative; border-radius: 10px; }
+.menu i { position: absolute; left: 12px; right: 12px; height: 1.5px; background: currentColor; transition: transform 0.3s var(--ease), top 0.3s var(--ease); }
+.menu i:first-of-type { top: 18px; }
+.menu i:last-of-type { top: 25px; }
+.site.open .menu i:first-of-type { top: 21.5px; transform: rotate(45deg); }
+.site.open .menu i:last-of-type { top: 21.5px; transform: rotate(-45deg); }
+
+/* On a phone the menu is a sheet under the header. The script (site.js) opens and closes it at 900px and below. */
+@media (max-width: 900px) {
+  :root { --head: 64px; }
+  .menu { display: block; }
+  .cta-m { display: inline-flex; margin-left: auto; padding: 11px 15px; font-size: 14px; }
+  nav.main { position: fixed; top: var(--head); left: 0; right: 0; height: calc(100vh - var(--head)); height: calc(100dvh - var(--head)); flex-direction: column; align-items: stretch; gap: 0; padding: 12px var(--gut) 40px; background: #fff; overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-8px); }
+  /* Closing: the sheet fades, then leaves. Opening: it can be reached at once, so a quick Tab lands in it. */
+  .site.used nav.main { transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s; }
+  .site.used.open nav.main { transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s; }
+  nav.main a:not(.btn) { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+  nav.main a[aria-current="page"]:not(.btn) { box-shadow: none; }
+  nav.main .btn { margin-top: 32px; align-self: flex-start; padding: 17px 24px; font-size: 16px; }
+  .site.open { background: #fff; }
+  .site.open nav.main { opacity: 1; visibility: visible; transform: none; }
+  .site.open .cta-m { visibility: hidden; }
+  body.menu-open { overflow: hidden; }
+}
+@media (max-width: 360px) {
+  .cta-m { padding: 10px 12px; font-size: 13px; }
+}
+
+/* ---------------- sections ----------------
+   A section is a .sec with a .wrap inside. Between two sections runs one hairline. A section opens with a
+   .sec-head: its label in the left margin, its title (and one sentence) beside it. What follows either runs the
+   full width or, with .in-margin, lines up with the title. */
+.sec > .wrap { padding-top: var(--sec); padding-bottom: var(--sec); }
+.sec + .sec > .wrap { border-top: 1px solid var(--line-2); }
+.sec.flush > .wrap { border-top: 0; }
+.sec-head { display: grid; grid-template-columns: var(--margin) 1fr; align-items: start; margin-bottom: 56px; }
+.sec-head .label { padding-top: 15px; }
+.sec-head h2, .sec-head .lede { grid-column: 2; max-width: 17em; }
+.sec-head .lede { max-width: 30em; margin-top: 18px; }
+.in-margin { margin-left: var(--margin); }
+.more { margin-top: 44px; }
+@media (max-width: 900px) {
+  :root { --margin: 0px; }
+  .sec-head { display: block; margin-bottom: 32px; }
+  .sec-head .label { padding: 0 0 16px; }
+}
+
+/* ---------------- the panel and its arcs ----------------
+   A rounded panel that stands a little off the window's edges, on the brand's fade (stone to ivory). Behind its
+   words, the dotted arcs rise from one terracotta dot on a horizon near the panel's lower edge. The arcs are a
+   picture file (assets/img/dots); the dot is drawn here, so the two must agree: the picture is 1400 wide, its
+   centre on its lower edge, --cx from its left. */
+.panel { position: relative; overflow: hidden; margin: 0 var(--edge); border-radius: var(--r-panel); background: linear-gradient(180deg, var(--stone) 0%, #e9e2d7 55%, #f1ebe1 100%); --cx: 940px; --horizon: 34px; }
+.panel .arcs { position: absolute; left: calc(50% - 700px); bottom: var(--horizon); width: 1400px; height: auto; max-width: none; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 12%, rgba(0, 0, 0, 0.35) 38%, #000 62%); mask-image: linear-gradient(90deg, transparent 12%, rgba(0, 0, 0, 0.35) 38%, #000 62%); }
+.panel .spark { position: absolute; left: calc(50% - 700px + var(--cx) - 7px); bottom: calc(var(--horizon) - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--terra); box-shadow: 0 0 0 6px rgba(193, 91, 59, 0.16); pointer-events: none; }
+/* Small text on the fade is a shade darker than on white, so it stays readable (6:1 at the panel's top). */
+.panel .label, .panel .updated { color: var(--ink-2); }
+.panel-in { position: relative; z-index: 1; max-width: calc(var(--wrap) + 2 * var(--gut) - 2 * var(--edge)); margin: 0 auto; padding: 0 calc(var(--gut) - var(--edge)); }
+
+/* The top of an inner page: a short panel with the page's title. */
+.page-hero .panel { --cx: 1060px; }
+.page-hero .panel-in { padding-top: clamp(48px, 6vw, 84px); padding-bottom: clamp(88px, 8vw, 104px); }
+.page-hero .sparki { width: 124px; height: auto; margin-bottom: 30px; }
+.page-hero h1 { margin: 18px 0 0; max-width: 14em; }
+.page-hero .lede { margin-top: 22px; }
+.page-hero .label + h1 { margin-top: 18px; }
+
+@media (max-width: 900px) {
+  /* The phone's picture of the arcs is 390 wide, its centre 100 from its right edge. */
+  /* On a phone the words are above the arcs, so the arcs fade upward instead of sideways. */
+  .panel .arcs { left: auto; right: 0; width: 390px; -webkit-mask-image: linear-gradient(0deg, #000 0, #000 56px, rgba(0, 0, 0, 0.18) 120px, transparent 210px); mask-image: linear-gradient(0deg, #000 0, #000 56px, rgba(0, 0, 0, 0.18) 120px, transparent 210px); }
+  .page-hero .panel-in { padding-bottom: 112px; }
+  .panel .spark { left: auto; right: 94px; width: 12px; height: 12px; bottom: calc(var(--horizon) - 6px); }
+  .panel { --horizon: 26px; }
+}
+
+/* ---------------- the closing panel ----------------
+   The end of every page: one dark panel, the arcs again (light on dark, centred), one sentence, one button. */
+.closing { padding: 0 var(--edge) var(--edge); }
+.closing-in { position: relative; overflow: hidden; border-radius: var(--r-panel); background: var(--dark); text-align: center; padding: clamp(72px, 9vw, 120px) 24px clamp(210px, 21vw, 270px); }
+.closing .arcs { position: absolute; left: calc(50% - 700px); bottom: 40px; width: 1400px; height: auto; max-width: none; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.22) 46%, #000 72%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.22) 46%, #000 72%); }
+.closing .spark { position: absolute; left: calc(50% - 7px); bottom: 33px; width: 14px; height: 14px; border-radius: 50%; background: var(--terra); box-shadow: 0 0 0 6px rgba(193, 91, 59, 0.22); pointer-events: none; }
+.closing h2 { position: relative; color: #fff; font-size: clamp(34px, 4.4vw, 58px); max-width: 12em; margin: 0 auto; }
+.closing .lede { position: relative; color: rgba(255, 255, 255, 0.76); margin: 20px auto 0; }
+.closing .actions { position: relative; justify-content: center; margin-top: 34px; gap: 14px 28px; }
+.closing .link { color: rgba(255, 255, 255, 0.88); }
+.closing :focus-visible { outline-color: #fff; }
+@media (max-width: 700px) {
+  .closing .arcs { -webkit-mask-image: linear-gradient(0deg, #000 0, #000 110px, rgba(0, 0, 0, 0.15) 190px, transparent 300px); mask-image: linear-gradient(0deg, #000 0, #000 110px, rgba(0, 0, 0, 0.15) 190px, transparent 300px); }
+}
+
+/* ---------------- footer ---------------- */
+.site-foot { padding: 40px 0 38px; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 24px 40px; flex-wrap: wrap; }
+.foot-brand { display: flex; align-items: center; gap: 22px; }
+.foot-brand img { width: 122px; height: 36px; }
+.foot-brand p { font-size: 14px; color: var(--ink-3); max-width: 22em; line-height: 1.4; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; font-weight: 600; }
+.foot nav a { padding: 4px 0; }
+.foot nav a:hover { box-shadow: 0 1.5px 0 var(--ink); }
+.legal { display: flex; justify-content: space-between; gap: 12px 40px; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line-2); }
+.legal p { font-size: 13px; color: var(--ink-3); max-width: 60em; }
+.legal a { display: inline-block; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .foot, .foot-brand { flex-direction: column; align-items: flex-start; }
+  .foot-brand { gap: 14px; }
+}
+
+/* ---------------- long text (the privacy notice) ---------------- */
+.prose { max-width: 720px; margin-left: var(--margin); }
+.prose h2 { font-size: clamp(22px, 2vw, 26px); font-weight: 800; letter-spacing: -0.025em; margin: 48px 0 14px; }
+.prose h2:first-child { margin-top: 0; }
+.prose p { font-size: 17.5px; margin-bottom: 14px; }
+.prose a { text-decoration: underline; text-underline-offset: 3px; }
+.updated { font-family: var(--grotesk); font-size: 13px; letter-spacing: 0.08em; color: var(--ink-3); margin-top: 20px; }
+
+/* ---------------- movement ----------------
+   A piece marked .rv rises a little as it comes into view (site.js adds .in). Nothing moves for a visitor who
+   asked for less motion, or without the script. */
+.js .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.js .rv.in { opacity: 1; transform: none; }
+.rv.d1 { transition-delay: 0.06s; } .rv.d2 { transition-delay: 0.12s; } .rv.d3 { transition-delay: 0.18s; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .js .rv { opacity: 1; transform: none; }
+}
