@@ -569,3 +569,57 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
   .three svg { grid-row: span 2; }
   .three p { font-size: 15.5px; margin-top: 4px; }
 }
+
+/* =====================================================================================================
+   Product
+   ===================================================================================================== */
+
+/* ---------------- product: the six steps as a line to jump from ---------------- */
+.jump { display: grid; grid-template-columns: repeat(6, 1fr); position: relative; }
+.jump::before { content: ""; position: absolute; left: 6px; right: 0; top: 5px; height: 1.5px; background: var(--ink); }
+.jump li { position: relative; }
+.jump li::before { content: ""; position: absolute; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 5px #fff; }
+.jump li:first-child::before { background: var(--terra); }
+.jump a { display: block; padding: 30px 12px 6px 0; font-weight: 700; font-size: 16px; }
+.jump a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.jump .n { font-family: var(--grotesk); font-size: 12px; letter-spacing: 0.14em; color: var(--ink-3); display: block; font-weight: 500; margin-bottom: 4px; }
+.jump-sec > .wrap { padding-top: clamp(44px, 5vw, 64px); padding-bottom: clamp(40px, 5vw, 64px); }
+.scope { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: space-between; margin-top: 36px; font-size: 15px; color: var(--ink-2); }
+.scope .label { align-self: center; }
+
+/* ---------------- product: one step, its words beside its drawn card ---------------- */
+.steps-sec > .wrap { padding-top: 0; padding-bottom: 0; }
+.steps-sec + .sec > .wrap { border-top: 1px solid var(--line-2); }
+.step { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 80px); align-items: center; padding: clamp(52px, 6.4vw, 84px) 0; border-top: 1px solid var(--line-2); }
+.step.flip { grid-template-columns: 6fr 5fr; }
+.step.flip .st { order: 2; }
+.step .n { font-family: var(--grotesk); font-size: 12px; letter-spacing: 0.14em; color: var(--ink-3); display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.step .n::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--terra); }
+.step h2 { font-size: clamp(27px, 2.9vw, 38px); margin-bottom: 16px; max-width: 15em; }
+.step .st > p { font-size: 17.5px; max-width: 30em; }
+.step .ticks { margin-top: 18px; }
+.draw { display: grid; gap: 14px; background: var(--ivory); border-radius: 24px; padding: clamp(16px, 3.4vw, 44px); }
+
+/* ---------------- product: around the case, a short list ---------------- */
+.also { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 36px; }
+.also > div { padding: 20px 0 22px; border-top: 1px solid var(--line-2); }
+.also dt { font-weight: 800; font-size: 16px; margin-bottom: 4px; }
+.also dd { font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+
+@media (max-width: 1000px) {
+  .also { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .jump { grid-template-columns: repeat(3, 1fr); row-gap: 22px; }
+  .jump::before { display: none; }
+  .jump li { border-top: 1.5px solid var(--ink); }
+  .jump li::before { top: -6.5px; }
+  .jump a { padding-top: 22px; font-size: 15px; }
+  .step, .step.flip { grid-template-columns: 1fr; }
+  .step.flip .st { order: 0; }
+  .draw { border-radius: 18px; }
+}
+@media (max-width: 560px) {
+  .also { grid-template-columns: 1fr; }
+  .card .vline em { font-size: 12px; }
+}
