@@ -76,7 +76,7 @@ p { color: var(--ink-2); }
 .lede { font-size: clamp(17.5px, 1.4vw, 19px); line-height: 1.55; max-width: 30em; }
 /* A small plain label: the name of a section, or a note under a drawing. */
 .label { font-size: 14px; font-weight: 500; color: var(--ink-3); line-height: 1.4; }
-.link { font-size: 15.5px; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.link { display: inline-block; font-size: 15.5px; font-weight: 500; border-bottom: 1px solid currentColor; padding: 4px 0 3px; }
 .link span { display: inline-block; transition: transform 0.3s var(--ease); }
 .link:hover span { transform: translateX(3px); }
 
@@ -218,14 +218,11 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .updated { font-size: 14px; color: var(--ink-3); margin-top: 18px; }
 
 /* ---------------- movement ----------------
-   A piece marked .rv rises a little as it comes into view (site.js adds .in). Nothing moves for a visitor who
-   asked for less motion, or without the script. */
-.js .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-.js .rv.in { opacity: 1; transform: none; }
-.rv.d1 { transition-delay: 0.06s; } .rv.d2 { transition-delay: 0.12s; } .rv.d3 { transition-delay: 0.18s; }
+   Nothing on a page waits to be scrolled to before it shows: the old site's rising sections (.rv) are left out, so
+   the class does nothing here. The few movements that remain (a button's arrow, the menu, the miniature) stop for a
+   visitor who asked for less motion. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-  .js .rv { opacity: 1; transform: none; }
 }
 
 /* =====================================================================================================
@@ -591,3 +588,104 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
   .also { grid-template-columns: 1fr; }
   .card .vline em { font-size: 12px; }
 }
+
+/* =====================================================================================================
+   Security, Company, Demo
+   ===================================================================================================== */
+
+/* ---------------- numbered lines (what we believe) ---------------- */
+.rows > div { display: grid; grid-template-columns: 68px 300px 1fr; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line-2); }
+.rows > div:last-child { border-bottom: 1px solid var(--line-2); }
+.rows .n { font-size: 13.5px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rows p { font-size: 16px; }
+@media (max-width: 1000px) {
+  .rows > div { grid-template-columns: 44px 1fr; padding: 18px 0; }
+  .rows p { grid-column: 2; font-size: 15.5px; margin-top: 4px; }
+}
+.aside { font-size: 15px; color: var(--ink-3); margin-top: 28px; max-width: 46em; }
+.stance { font-size: clamp(17.5px, 1.5vw, 20px); line-height: 1.6; max-width: 36em; }
+
+/* ---------------- security: how Sparki writes, three examples ---------------- */
+.writes > div { display: grid; grid-template-columns: 180px 1.25fr 1fr; gap: 10px 32px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line-2); }
+.writes > div:last-child { border-bottom: 1px solid var(--line-2); }
+.writes q { font-size: 18px; line-height: 1.45; color: var(--ink); quotes: "\201C" "\201D"; }
+.writes p { font-size: 15.5px; }
+@media (max-width: 900px) {
+  .writes > div { grid-template-columns: 1fr; padding: 20px 0; }
+}
+
+/* ---------------- company: the team ----------------
+   A person shows name, role and email. The bio is folded until asked for: the browser's own details element, so it
+   opens by click, Enter or Space and says "collapsed" or "expanded" to a screen reader. */
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(40px, 6vw, 96px); border-top: 1px solid var(--ink); }
+.person { padding: 30px 0 32px; border-bottom: 1px solid var(--line-2); }
+.person h3 { font-size: clamp(22px, 2vw, 26px); letter-spacing: -0.012em; }
+.person .role { margin: 6px 0 12px; }
+.person p.bio { font-size: 16.5px; max-width: 32em; }
+.person .bio-more { max-width: 32em; }
+.person .bio-more summary { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; cursor: pointer; list-style: none; font-size: 15px; font-weight: 500; color: var(--ink); }
+.person .bio-more summary::-webkit-details-marker { display: none; }
+.person .bio-more .when-open, .person .bio-more[open] .when-closed { display: none; }
+.person .bio-more[open] .when-open { display: inline; }
+.person .bio-more .mark { position: relative; flex: none; width: 11px; height: 11px; }
+.person .bio-more .mark::before, .person .bio-more .mark::after { content: ""; position: absolute; left: 0; top: 5px; width: 11px; height: 1.5px; background: var(--ink); transition: transform 0.3s var(--ease); }
+.person .bio-more .mark::after { transform: rotate(90deg); }
+.person .bio-more[open] .mark::after { transform: rotate(0deg); }
+.person .bio-more p.bio { margin-top: 10px; }
+.person .mail { display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--line-2); padding: 4px 0 2px; }
+@media (max-width: 860px) { .people { grid-template-columns: 1fr; } }
+
+/* ---------------- demo: what happens next, beside the form ---------------- */
+.demo .panel-in { padding-top: clamp(40px, 5.4vw, 76px); padding-bottom: clamp(48px, 6vw, 88px); }
+.demo-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.demo-copy h1 { margin: 18px 0 0; font-size: clamp(34px, 4vw, 54px); }
+.demo-copy .lede { margin-top: 22px; }
+.expect { margin-top: 36px; border-top: 1px solid var(--ink); }
+.expect li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line-2); }
+.expect .n { font-size: 13.5px; font-weight: 500; color: var(--ink-2); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.expect strong { display: block; font-weight: 500; font-size: 17px; color: var(--ink); margin-bottom: 2px; }
+.expect span { font-size: 15.5px; color: var(--ink-2); }
+.mailto { margin-top: 28px; font-size: 15px; }
+.mailto a { text-decoration: underline; text-underline-offset: 3px; color: var(--ink); display: inline-block; padding: 4px 0; }
+.form-card { background: #fff; border: 1px solid var(--line-2); border-radius: 8px; padding: clamp(22px, 3vw, 40px); }
+.inquiry-form h2 { font-size: clamp(24px, 2.2vw, 30px); }
+.form-note { margin-top: 10px; font-size: 15.5px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; margin-top: 28px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field > span { font-size: 14px; font-weight: 500; color: var(--ink); }
+.field em { font-style: normal; font-weight: 400; color: var(--ink-3); margin-left: 4px; }
+/* 16px text in the fields, so an iPhone doesn't zoom in when one is tapped. */
+.field input, .field select, .field textarea { width: 100%; font: 400 16px/1.4 var(--sans); color: var(--ink); background: #fff; border: 1px solid #b9ad9d; border-radius: 6px; padding: 13px 14px; transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none; appearance: none; }
+.field select { background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%); background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+.field textarea { resize: vertical; min-height: 104px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(43, 32, 23, 0.14); }
+.field [aria-invalid="true"], .check input[aria-invalid="true"] { border-color: var(--terra); box-shadow: 0 0 0 3px rgba(193, 91, 59, 0.14); }
+.wide { grid-column: 1 / -1; }
+.check { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; padding: 4px 0; }
+.check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--ink); }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-error { margin-top: 20px; padding: 12px 16px; border-radius: 6px; background: rgba(193, 91, 59, 0.08); color: #8f3d24; font-size: 15px; }
+.form-error a { text-decoration: underline; }
+.inquiry-form .submit { margin-top: 26px; width: 100%; padding: 18px 22px; font-size: 16px; }
+.inquiry-form .submit:disabled { opacity: 0.7; cursor: default; }
+.form-fine { margin-top: 14px; font-size: 13.5px; color: var(--ink-3); }
+.form-fine a { text-decoration: underline; display: inline-block; padding: 4px 0; }
+.form-done { padding: 24px 0; outline: none; }
+.form-done .mark { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; margin-bottom: 24px; }
+.form-done .mark img { width: 30px; height: 30px; }
+.form-done h2 { font-size: clamp(24px, 2.2vw, 30px); }
+.form-done p { margin-top: 12px; font-size: 17px; }
+@media (max-width: 960px) {
+  .demo-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
+
+/* ---------------- demo: questions ---------------- */
+.faq { border-top: 1px solid var(--ink); }
+.faq details { border-bottom: 1px solid var(--line-2); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 0; font-size: clamp(17.5px, 1.5vw, 20px); font-weight: 500; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; width: 13px; height: 13px; flex: none; background: linear-gradient(var(--ink), var(--ink)) center / 13px 1.5px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1.5px 13px no-repeat; transition: transform 0.3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 24px; max-width: 44em; font-size: 16.5px; }
+.faq details a { text-decoration: underline; text-underline-offset: 3px; }

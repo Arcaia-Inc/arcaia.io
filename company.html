@@ -11,8 +11,7 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/site.css">
   <script>document.documentElement.className = "js";</script>
   <meta property="og:title" content="Company · Arcaia">
   <meta property="og:description" content="AI carries the work. People decide.">
@@ -26,59 +25,65 @@
 
   <header class="site">
     <div class="wrap bar">
-      <a class="brand" href="index.html" aria-label="Arcaia, home"><img class="on-light" src="assets/brand/arcaia-logo-horizontal-daylight.svg" alt="" width="122" height="36"><img class="on-dark" src="assets/brand/arcaia-logo-horizontal-light.svg" alt="" width="122" height="36"></a>
-      <a class="btn cta-m" href="demo.html">Request a demo</a>
+      <a class="brand" href="index.html" aria-label="Arcaia, home"><img src="assets/brand/arcaia-logo-horizontal-daylight.svg" alt="" width="122" height="36"></a>
+      <a class="btn btn-dark cta-m" href="demo.html">Request a demo</a>
+      <!-- The menu button comes before the menu itself, so on a phone the next Tab after opening it goes into the menu. -->
+      <button class="menu" type="button" aria-controls="site-nav" aria-expanded="false"><span class="sr-only">Menu</span><i></i><i></i></button>
       <nav class="main" id="site-nav" aria-label="Main">
-        <a href="index.html#try">Try it</a>
         <a href="product.html">Product</a>
         <a href="security.html">Security</a>
         <a href="company.html" aria-current="page">Company</a>
-        <a class="btn" href="demo.html">Request a demo</a>
+        <a class="btn btn-dark" href="demo.html">Request a demo</a>
       </nav>
-      <button class="menu" type="button" aria-controls="site-nav" aria-expanded="false"><span class="sr-only">Menu</span><i></i><i></i></button>
     </div>
   </header>
 
   <main id="main">
     <section class="page-hero" aria-labelledby="company-title">
-      <div class="wrap">
-        <p class="label up">Company</p>
-        <h1 class="h1 up u2" id="company-title">AI carries the work.<br class="br-d"> People decide.</h1>
-        <p class="lede up u3">Arcaia builds AI that carries the repetitive work of a team, with a person deciding at every point that matters. Our first product is Sparki, the AI case workspace for U.S. immigration law firms.</p>
+      <div class="panel">
+        <picture><source media="(max-width: 900px)" srcset="assets/img/arcs/arcs-phone.svg"><img class="arcs" src="assets/img/arcs/arcs-top.svg" alt="" width="1400" height="420"></picture>
+        <div class="panel-in">
+          <p class="label">Company</p>
+          <h1 id="company-title">AI carries the work. People decide.</h1>
+          <p class="lede">Arcaia builds AI that carries the repetitive work of a team, with a person deciding at every point that matters. Our first product is Sparki, the AI case workspace for U.S. immigration law firms.</p>
+        </div>
       </div>
     </section>
 
-    <div class="band-photo" aria-hidden="true"><img data-drift src="assets/img/photo/la-dusk-2400.jpg" srcset="assets/img/photo/la-dusk-960.jpg 960w, assets/img/photo/la-dusk-1600.jpg 1600w, assets/img/photo/la-dusk-2400.jpg 2400w" sizes="100vw" alt="" width="2400" height="1440" loading="lazy" decoding="async"></div>
-
-    <section class="sec" aria-labelledby="believe-title">
+    <section class="sec flush" aria-labelledby="believe-title">
       <div class="wrap">
         <div class="sec-head">
-          <div><p class="label rv">What we believe</p><h2 class="rv d1" id="believe-title">Build what matters.<br class="br-d"> Build for people.</h2></div>
-          <p class="lede rv d2">Technology should make expert work more powerful, everyday work more humane, and the systems people depend on more trustworthy.</p>
+          <p class="label">What we believe</p>
+          <h2 id="believe-title">Build what matters. Build for people.</h2>
+          <p class="lede">Technology should make expert work more powerful, everyday work more humane, and the systems people depend on more trustworthy.</p>
         </div>
-        <div class="rows">
-          <div class="r rv"><span class="n">01</span><h3>Real problems, real solutions.</h3><p>We build only where the problem is concrete and the improvement can be measured.</p></div>
-          <div class="r rv"><span class="n">02</span><h3>Trust before automation.</h3><p>Reliability, confidentiality and the confidence of the people using what we build come before the look of autonomy.</p></div>
-          <div class="r rv"><span class="n">03</span><h3>Accountability by design.</h3><p>Every important output has a source, an owner, a way to confirm it and a record of who did.</p></div>
-          <div class="r rv"><span class="n">04</span><h3>Technology in service of people.</h3><p>AI should take away the repetitive work and strengthen the work that needs judgment, care and responsibility.</p></div>
-          <div class="r rv"><span class="n">05</span><h3>Built to last.</h3><p>Durable products and steady work, for the firms that rely on us, over short-lived trends.</p></div>
+        <div class="rows in-margin">
+          <div><span class="n">01</span><h3>Real problems, real solutions.</h3><p>We build only where the problem is concrete and the improvement can be measured.</p></div>
+          <div><span class="n">02</span><h3>Trust before automation.</h3><p>Reliability, confidentiality and the confidence of the people using what we build come before the look of autonomy.</p></div>
+          <div><span class="n">03</span><h3>Accountability by design.</h3><p>Every important output has a source, an owner, a way to confirm it and a record of who did.</p></div>
+          <div><span class="n">04</span><h3>Technology in service of people.</h3><p>AI should take away the repetitive work and strengthen the work that needs judgment, care and responsibility.</p></div>
+          <div><span class="n">05</span><h3>Built to last.</h3><p>Durable products and steady work, for the firms that rely on us, over short-lived trends.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="sec band-ivory" aria-labelledby="serve-title">
+    <section class="sec" aria-labelledby="serve-title">
       <div class="wrap">
-        <div class="sec-head" style="margin-bottom:0">
-          <div><p class="label rv">Where we start</p><h2 class="rv d1" id="serve-title">Immigration law firms, and the people who keep them running.</h2></div>
-          <p class="lede rv d2">Sparki is made only for law firms: the attorneys who decide, and the paralegals and staff who carry each case. With Sparki, every attorney can take on more cases without more hires, and every filing package arrives verified, sourced and ready for review. The firm owns the client relationship. We equip independent firms, and we never compete with them for legal work.</p>
+        <div class="sec-head">
+          <p class="label">Where we start</p>
+          <h2 id="serve-title">Immigration law firms, and the people who keep them running.</h2>
         </div>
+        <p class="stance in-margin">Sparki is made only for law firms: the attorneys who decide, and the paralegals and staff who carry each case. With Sparki, every attorney can take on more cases without more hires, and every filing package arrives verified, sourced and ready for review. The firm owns the client relationship. We equip independent firms, and we never compete with them for legal work.</p>
       </div>
     </section>
 
+    <!-- The team. Their names, roles, bios and addresses are theirs: carried over as written, each bio folded until asked for. -->
     <section class="sec" id="founders" aria-labelledby="founders-title">
       <div class="wrap">
-        <p class="label rv">The team</p>
-        <h2 class="rv d1" id="founders-title" style="margin-top:20px">Built by people who've<br class="br-d"> lived the problem.</h2>
+        <div class="sec-head">
+          <p class="label">The team</p>
+          <h2 id="founders-title">Built by people who've lived the problem.</h2>
+        </div>
         <div class="people">
           <div class="person rv">
             <h3>Murphy Wang</h3>
@@ -120,11 +125,12 @@
       </div>
     </section>
 
-    <section class="cta-band" aria-labelledby="cta-title">
-      <div class="wrap inner">
-        <h2 id="cta-title" class="rv">Let's talk about<br class="br-d"> your firm.</h2>
-        <div class="rv d1">
-          <p class="lede">Murphy and Leon show Sparki privately, one firm at a time, shaped around the cases you handle.</p>
+    <section class="closing" aria-labelledby="close-title">
+      <div class="closing-in">
+        <img class="arcs" src="assets/img/arcs/arcs-dark.svg" alt="" width="1400" height="520" loading="lazy">
+        <h2 id="close-title">Let's talk about your firm.</h2>
+        <p class="lede">Murphy and Leon show Sparki privately, one firm at a time, shaped around the cases you handle.</p>
+        <div class="actions">
           <a class="btn btn-light" href="demo.html">Request a private demo <span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
@@ -134,14 +140,12 @@
   <footer class="site-foot">
     <div class="wrap">
       <div class="foot">
-        <div><a class="brand-f" href="index.html" aria-label="Arcaia, home"><img src="assets/brand/arcaia-logo-horizontal-light.svg" alt="" width="136" height="40" loading="lazy"></a><p class="motto">Makers of Sparki, the AI case workspace for immigration law firms.</p></div>
-        <nav aria-label="Product"><h2>Product</h2><a href="index.html#try">Try it</a><a href="product.html">Overview</a><a href="index.html#how">How it works</a><a href="security.html">Security and trust</a></nav>
-        <nav aria-label="Company"><h2>Company</h2><a href="company.html">About Arcaia</a><a href="company.html#founders">Team</a><a href="demo.html#faq">Questions</a></nav>
-        <nav aria-label="Contact"><h2>Contact</h2><a href="demo.html">Request a demo</a><a href="mailto:murphy@arcaia.io">murphy@arcaia.io</a><a href="mailto:leon.li@arcaia.io">leon.li@arcaia.io</a></nav>
+        <div class="foot-brand"><a href="index.html" aria-label="Arcaia, home"><img src="assets/brand/arcaia-logo-horizontal-daylight.svg" alt="" width="122" height="36" loading="lazy"></a><p>Makers of Sparki, the AI case workspace for immigration law firms.</p></div>
+        <nav aria-label="Footer"><a href="product.html">Product</a><a href="security.html">Security</a><a href="company.html">Company</a><a href="demo.html">Request a demo</a><a href="privacy.html">Privacy</a></nav>
       </div>
       <div class="legal">
         <p>Arcaia is not a law firm and does not provide legal advice. Sparki works for licensed immigration attorneys, who make every legal decision.</p>
-        <p>&copy; 2026 Arcaia, Inc. &middot; <a href="privacy.html">Privacy</a></p>
+        <p>&copy; 2026 Arcaia, Inc. &middot; <a href="mailto:murphy@arcaia.io">murphy@arcaia.io</a> &middot; <a href="mailto:leon.li@arcaia.io">leon.li@arcaia.io</a></p>
       </div>
     </div>
   </footer>
