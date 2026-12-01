@@ -1,6 +1,6 @@
-// The script every page uses. No tracking and no cookies. It sets the header over the home page's photograph, opens
-// the phone menu, lets sections rise into view, lights the statement word by word, and sends the demo request form
-// to Murphy and Leon. The home page's own pieces are in home.js.
+// The script every page uses. No tracking and no cookies. It sends links to the old site's sections to their new
+// places, opens the phone menu, and sends the demo request form to Murphy and Leon. The home page's own piece,
+// the four-click miniature, is in home.js.
 
 // Where the form is sent: the Google Apps Script web app in Arcaia's Google Workspace, which emails both founders.
 // While it's empty, the form opens the visitor's own email app with the request filled in instead.
@@ -38,51 +38,8 @@ function tween(from, to, ms, draw, done) {
   requestAnimationFrame(step);
 }
 
-// ---------------- header, phone menu, scrolling effects ----------------
+// ---------------- header and phone menu ----------------
 const header = $(".site");
-const darkHero = document.body.dataset.hero === "dark" ? $(".hero, .intro") : null;
-const heroMedia = $(".hero-media");
-const drifters = $$("[data-drift]");
-const words = $(".words");
-let wordSpans = [];
-if (words) {
-  words.innerHTML = words.textContent
-    .trim()
-    .split(/\s+/)
-    .map((w) => `<span>${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`)
-    .join(" ");
-  wordSpans = $$("span", words);
-}
-
-let queued = false;
-function onFrame() {
-  queued = false;
-  const y = window.scrollY;
-  const vh = window.innerHeight;
-  header.classList.toggle("solid", !darkHero || y > darkHero.offsetHeight - header.offsetHeight - 10);
-  if (!reduceMotion) {
-    if (heroMedia && y < darkHero.offsetHeight) heroMedia.style.transform = `translate3d(0, ${(y * 0.3).toFixed(1)}px, 0)`;
-    for (const el of drifters) {
-      const box = el.parentElement.getBoundingClientRect();
-      if (box.top < vh && box.bottom > 0) el.style.transform = `translate3d(0, ${((box.top - vh / 2) * -0.12).toFixed(1)}px, 0)`;
-    }
-  }
-  if (words) {
-    const r = words.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (vh * 0.82 - r.top) / (r.height + vh * 0.3)));
-    const lit = reduceMotion ? wordSpans.length : Math.round(p * wordSpans.length);
-    wordSpans.forEach((s, i) => s.classList.toggle("lit", i < lit));
-  }
-}
-const queue = () => {
-  if (!queued) {
-    queued = true;
-    requestAnimationFrame(onFrame);
-  }
-};
-window.addEventListener("scroll", queue, { passive: true });
-window.addEventListener("resize", queue);
-onFrame();
 
 const menuButton = $(".menu");
 if (menuButton) {
@@ -108,24 +65,6 @@ if (menuButton) {
     setMenu(false);
     header.classList.remove("used");
   });
-}
-
-// Sections rise into place as they come into view.
-const risers = $$(".rv");
-if ("IntersectionObserver" in window && !reduceMotion) {
-  const seen = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("in");
-        seen.unobserve(entry.target);
-      }
-    },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-  );
-  risers.forEach((el) => seen.observe(el));
-} else {
-  risers.forEach((el) => el.classList.add("in"));
 }
 
 // ---------------- the demo request form ----------------
