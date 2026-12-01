@@ -12,6 +12,17 @@
    Order of this file: values, base, type, buttons, header, sections, the band and its arcs, the closing band,
    footer, long text, movement. Each page's own pieces follow under their own headings. */
 
+/* ---------------- the typeface ---------------- */
+/* Inter, by Rasmus Andersson (rsms.me/inter), under the SIL Open Font License: assets/fonts/Inter-OFL.txt.
+   One file holds every weight; it is served from this site, so no other company learns of a visit. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/InterVariable.woff2") format("woff2");
+}
+
 /* ---------------- values ---------------- */
 :root {
   --white: #ffffff;
@@ -29,8 +40,8 @@
   --go: #3f6845;
   --go-soft: #e1ebdf;
   --dark: #1c140e;    /* the closing panel */
-  /* The typeface: a stand-in until the site's own font file is chosen. On a Mac this is Helvetica Neue. */
-  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Inter for everything; the names after it are only what shows for a moment if the file is slow to arrive. */
+  --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --grotesk: var(--sans);
   --wrap: 1240px;
   --gut: clamp(20px, 5.2vw, 80px);
@@ -129,6 +140,10 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 }
 @media (max-width: 360px) {
   .cta-m { padding: 10px 12px; font-size: 13px; }
+}
+/* On the narrowest phones the logo and the menu button fill the bar; "Request a demo" is in the menu. */
+@media (max-width: 355px) {
+  .cta-m { display: none; }
 }
 
 /* ---------------- sections ----------------
@@ -230,11 +245,11 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
    product. Used in the home page's opening and on the Product page.
    ===================================================================================================== */
 .card { background: #fff; border: 1px solid var(--line-2); border-radius: 8px; padding: 20px 22px; color: var(--ink); text-align: left; }
-.card .ct { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 500; font-size: 15px; margin-bottom: 10px; }
+.card .ct { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; font-weight: 500; font-size: 15px; margin-bottom: 10px; }
 .card .ct small { font-size: 12.5px; color: var(--ink-3); font-weight: 400; white-space: nowrap; }
-.card .note { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); font-style: italic; }
+.card .note { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
 .card .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.card .pill { display: flex; justify-content: space-between; gap: 10px; background: var(--paper); border-radius: 10px; padding: 11px 14px; font-size: 14px; }
+.card .pill { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; background: var(--paper); border-radius: 10px; padding: 11px 14px; font-size: 14px; }
 .card .pill b { font-weight: 500; }
 .card .vline { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
 .card .vline em { margin-left: auto; font-style: normal; font-size: 12.5px; color: var(--ink-3); text-align: right; }
@@ -275,7 +290,7 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .cs-sec .ct { font-size: 14.5px; margin-bottom: 8px; }
 .cs-sec .vline { font-size: 14px; padding: 9px 0; }
 .cs-sec .vline:first-of-type { border-top: 0; }
-.hero .cap { position: absolute; right: calc(var(--gut) - var(--edge)); bottom: 20px; z-index: 1; font-size: 12.5px; font-weight: 400; }
+.hero .cap { position: absolute; right: calc(var(--gut) - var(--edge) - 8px); bottom: 18px; z-index: 1; font-size: 12.5px; font-weight: 400; background: #f4eee4; padding: 2px 8px; } /* its own ground, so the arcs do not run through the words */
 @media (max-width: 1180px) {
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .case-sheet { justify-self: start; }
@@ -566,7 +581,7 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .step h2 { font-size: clamp(27px, 2.9vw, 38px); margin-bottom: 16px; max-width: 15em; }
 .step .st > p { font-size: 17.5px; max-width: 30em; }
 .step .ticks { margin-top: 18px; }
-.draw { display: grid; gap: 14px; background: #f4eee4; border-radius: 8px; padding: clamp(16px, 3.4vw, 44px); }
+.draw { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; background: #f4eee4; border-radius: 8px; padding: clamp(16px, 3.4vw, 44px); }
 
 /* ---------------- product: around the case, a short list ---------------- */
 .also { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 36px; }
@@ -581,7 +596,7 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
   .jump { grid-template-columns: repeat(3, 1fr); border-top: 0; row-gap: 22px; }
   .jump li { border-top: 1px solid var(--ink); }
   .jump a { padding-top: 16px; font-size: 15px; }
-  .step, .step.flip { grid-template-columns: 1fr; }
+  .step, .step.flip { grid-template-columns: minmax(0, 1fr); }
   .step.flip .st { order: 0; }
 }
 @media (max-width: 560px) {
