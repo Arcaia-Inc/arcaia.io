@@ -2,14 +2,15 @@
 
    The look: an established company's, not a startup's. White, with a lot of air. One neutral typeface at a medium
    weight; squared buttons and plain labels; espresso for words and buttons; terracotta only where a person must
-   act. One graphic: fine lines, arcs rising from the lower edge of the opening band and of the dark closing band.
+   act. One backdrop, drawn in this file: a faint grid under a soft warm glow, with a fine grain, on the opening
+   band and on the dark closing band. It is meant to be felt, not looked at.
    No photographs and no pictures of the product: what Sparki does is shown in drawn sheets, with a fictional
    sample case.
 
    Colors follow the Brand Identity Packet; the logo files in assets/brand are the packet's own files (place
    them, never redraw or retype).
 
-   Order of this file: values, base, type, buttons, header, sections, the band and its arcs, the closing band,
+   Order of this file: values, base, type, buttons, header, sections, the band and its backdrop, the closing band,
    footer, long text, movement. Each page's own pieces follow under their own headings. */
 
 /* ---------------- the typeface ---------------- */
@@ -51,6 +52,8 @@
   --head: 76px;
   --r-panel: 0px;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  /* A fine grain, drawn by the browser from this small picture: it takes the flat, printed look off a band. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
 }
 
 /* ---------------- base ---------------- */
@@ -165,54 +168,74 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
   .sec-head .label { padding: 0 0 16px; }
 }
 
-/* ---------------- the panel and its arcs ----------------
-   A rounded panel that stands a little off the window's edges, on the brand's fade (stone to ivory). Behind its
-   words, the dotted arcs rise from one terracotta dot on a horizon near the panel's lower edge. The arcs are a
-   picture file (assets/img/dots); the dot is drawn here, so the two must agree: the picture is 1400 wide, its
-   centre on its lower edge, --cx from its left. */
-.panel { position: relative; overflow: hidden; margin: 0 var(--edge); border-radius: var(--r-panel); background: #f4eee4; --cx: 940px; --horizon: 0px; }
-.panel .arcs { position: absolute; left: calc(50% - 700px); bottom: var(--horizon); width: 1400px; height: auto; max-width: none; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 12%, rgba(0, 0, 0, 0.35) 38%, #000 62%); mask-image: linear-gradient(90deg, transparent 12%, rgba(0, 0, 0, 0.35) 38%, #000 62%); }
-/* (The centre of the arcs carried a terracotta dot until the look grew quieter; any left in a page is not drawn.) */
-.spark { display: none; }
+/* ---------------- the band and its backdrop ----------------
+   A band runs from edge to edge. Behind its words, three quiet layers, all drawn here with no picture file:
+   a soft glow in the brand's warm colors (--gx and --gy say where its centre is), a grid of hairlines over it
+   that fades out toward the band's edges, and a fine grain. The grid's lines are about 7% ink: felt, not seen. */
+.panel { position: relative; overflow: hidden; margin: 0 var(--edge); border-radius: var(--r-panel); background: #f6f1e9; --gx: 76%; --gy: 36%; }
+.panel::before, .panel::after, .closing-in::before, .closing-in::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+/* the glow, with the grain over it */
+.panel::before {
+  background-image: var(--grain),
+    radial-gradient(ellipse 46% 66% at var(--gx) var(--gy), rgba(193, 91, 59, 0.2), transparent 72%),
+    radial-gradient(ellipse 40% 60% at calc(var(--gx) - 26%) 100%, rgba(214, 160, 70, 0.2), transparent 72%),
+    radial-gradient(ellipse 30% 50% at 102% 4%, rgba(63, 95, 122, 0.09), transparent 72%);
+}
+/* the grid, fading out from the glow's centre */
+.panel::after {
+  background-image: linear-gradient(to right, rgba(43, 32, 23, 0.075) 1px, transparent 1px), linear-gradient(to bottom, rgba(43, 32, 23, 0.075) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: 50% -1px;
+  -webkit-mask-image: radial-gradient(ellipse 64% 92% at var(--gx) 46%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
+  mask-image: radial-gradient(ellipse 64% 92% at var(--gx) 46%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
+}
 /* Small text on the band is a shade darker than on white, so it stays readable. */
 .panel .label, .panel .updated { color: var(--ink-2); }
 .panel-in { position: relative; z-index: 1; max-width: calc(var(--wrap) + 2 * var(--gut) - 2 * var(--edge)); margin: 0 auto; padding: 0 calc(var(--gut) - var(--edge)); }
 
-/* The top of an inner page: a short panel with the page's title. */
-.page-hero .panel { --cx: 1060px; }
-.page-hero .panel-in { padding-top: clamp(48px, 6vw, 84px); padding-bottom: clamp(64px, 6.4vw, 92px); }
+/* The top of an inner page: a short band with the page's title. */
+.page-hero .panel { --gx: 82%; --gy: 30%; }
+.page-hero .panel-in { padding-top: clamp(48px, 6vw, 84px); padding-bottom: clamp(56px, 6vw, 84px); }
 .page-hero .sparki { width: 124px; height: auto; margin-bottom: 30px; }
 .page-hero h1 { margin: 18px 0 0; max-width: 14em; }
 .page-hero .lede { margin-top: 22px; }
 .page-hero .label + h1 { margin-top: 18px; }
 
 @media (max-width: 900px) {
-  /* The phone's picture of the arcs is 390 wide, its centre 100 from its right edge. */
-  /* On a phone the words are above the arcs, so the arcs fade upward instead of sideways. */
-  .panel .arcs { left: auto; right: 0; width: 390px; -webkit-mask-image: linear-gradient(0deg, #000 0, #000 56px, rgba(0, 0, 0, 0.18) 120px, transparent 210px); mask-image: linear-gradient(0deg, #000 0, #000 56px, rgba(0, 0, 0, 0.18) 120px, transparent 210px); }
-  .page-hero .panel-in { padding-bottom: 96px; }
+  /* On a phone the words fill the band, so the glow sits in its top corner and the grid fades sooner. */
+  .panel, .page-hero .panel { --gx: 88%; --gy: 6%; }
+  .panel::after { -webkit-mask-image: radial-gradient(ellipse 90% 60% at var(--gx) 10%, #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 84%); mask-image: radial-gradient(ellipse 90% 60% at var(--gx) 10%, #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 84%); }
 }
 
-/* ---------------- the closing panel ----------------
-   The end of every page: one dark panel, the arcs again (light on dark, centred), one sentence, one button. */
+/* ---------------- the closing band ----------------
+   The end of a page: one dark band with the same backdrop, lit from below; one sentence, one button. */
 .closing { padding: 0 var(--edge) var(--edge); }
-.closing-in { position: relative; overflow: hidden; border-radius: var(--r-panel); background: var(--dark); text-align: center; padding: clamp(72px, 9vw, 120px) 24px clamp(210px, 21vw, 270px); }
-.closing .arcs { position: absolute; left: calc(50% - 700px); bottom: 0; width: 1400px; height: auto; max-width: none; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.22) 46%, #000 72%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.22) 46%, #000 72%); }
-.closing h2 { position: relative; color: #fff; font-size: clamp(30px, 3.6vw, 48px); max-width: 14em; margin: 0 auto; }
-.closing .lede { position: relative; color: rgba(255, 255, 255, 0.76); margin: 20px auto 0; }
-.closing .actions { position: relative; justify-content: center; margin-top: 34px; gap: 14px 28px; }
-.closing .link { color: rgba(255, 255, 255, 0.88); }
-.closing :focus-visible { outline-color: #fff; }
-@media (max-width: 700px) {
-  .closing .arcs { -webkit-mask-image: linear-gradient(0deg, #000 0, #000 110px, rgba(0, 0, 0, 0.15) 190px, transparent 300px); mask-image: linear-gradient(0deg, #000 0, #000 110px, rgba(0, 0, 0, 0.15) 190px, transparent 300px); }
+.closing-in { position: relative; overflow: hidden; border-radius: var(--r-panel); background: var(--dark); text-align: center; padding: clamp(84px, 10vw, 136px) 24px clamp(88px, 10.5vw, 144px); }
+.closing-in::before {
+  background-image: var(--grain),
+    radial-gradient(ellipse 52% 74% at 50% 118%, rgba(193, 91, 59, 0.44), transparent 72%),
+    radial-gradient(ellipse 36% 62% at 16% 112%, rgba(201, 150, 62, 0.16), transparent 72%),
+    radial-gradient(ellipse 36% 62% at 86% 114%, rgba(63, 95, 122, 0.3), transparent 72%);
 }
+.closing-in::after {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: 50% -1px;
+  -webkit-mask-image: radial-gradient(ellipse 62% 100% at 50% 100%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
+  mask-image: radial-gradient(ellipse 62% 100% at 50% 100%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
+}
+.closing-in > * { position: relative; z-index: 1; }
+.closing h2 { color: #fff; font-size: clamp(30px, 3.6vw, 48px); max-width: 14em; margin: 0 auto; }
+.closing .lede { color: rgba(255, 255, 255, 0.78); margin: 20px auto 0; }
+.closing .actions { justify-content: center; margin-top: 34px; gap: 14px 28px; }
+.closing .link { color: rgba(255, 255, 255, 0.9); }
+.closing :focus-visible { outline-color: #fff; }
 
 /* ---------------- footer ---------------- */
 .site-foot { padding: 40px 0 38px; }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 24px 40px; flex-wrap: wrap; }
 .foot-brand { display: flex; align-items: center; gap: 22px; }
 .foot-brand img { width: 122px; height: 36px; }
-.foot-brand p { font-size: 14px; color: var(--ink-3); max-width: 22em; line-height: 1.4; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; font-weight: 500; }
 .foot nav a { padding: 4px 0; }
 .foot nav a:hover { box-shadow: 0 1.5px 0 var(--ink); }
@@ -276,10 +299,11 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .hero .panel-in { padding-top: clamp(44px, 6vw, 84px); padding-bottom: clamp(64px, 6.4vw, 92px); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 48px; align-items: center; }
 .hero-copy { max-width: 590px; }
-.hero .sparki { width: 124px; height: auto; margin-bottom: 30px; }
-.hero h1 { margin: 18px 0 22px; }
-.hero h1 span { display: block; }
-.hero .sub { font-size: clamp(17.5px, 1.4vw, 18.5px); line-height: 1.55; max-width: 29em; }
+/* The title is the product's own name, as its logo: the company's name is in the header above it. */
+.hero h1.product { margin: 20px 0 0; line-height: 0; }
+.hero h1.product img { width: clamp(190px, 20vw, 272px); height: auto; margin-left: clamp(-17px, -1.25vw, -12px); } /* the logo file has air at its left; this sets its mark on the text's edge */
+.hero .tag { color: var(--ink); font-size: clamp(25px, 2.7vw, 36px); font-weight: 500; letter-spacing: -0.018em; line-height: 1.14; margin-top: 30px; max-width: 15em; }
+.hero .sub { font-size: clamp(17.5px, 1.4vw, 18.5px); line-height: 1.55; max-width: 29em; margin-top: 18px; color: var(--ink-2); }
 /* One sheet: a sample case from its note to its package, the three things Sparki does in between. */
 .case-sheet { padding: 0; width: 100%; max-width: 500px; justify-self: end; box-shadow: 0 30px 70px rgba(43, 32, 23, 0.1); }
 .cs-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 24px 18px; border-bottom: 1px solid var(--line); }
@@ -290,7 +314,7 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .cs-sec .ct { font-size: 14.5px; margin-bottom: 8px; }
 .cs-sec .vline { font-size: 14px; padding: 9px 0; }
 .cs-sec .vline:first-of-type { border-top: 0; }
-.hero .cap { position: absolute; right: calc(var(--gut) - var(--edge) - 8px); bottom: 18px; z-index: 1; font-size: 12.5px; font-weight: 400; background: #f4eee4; padding: 2px 8px; } /* its own ground, so the arcs do not run through the words */
+.hero .cap { position: absolute; right: calc(var(--gut) - var(--edge)); bottom: 18px; z-index: 1; font-size: 12.5px; font-weight: 400; }
 @media (max-width: 1180px) {
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .case-sheet { justify-self: start; }
@@ -298,7 +322,7 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 }
 @media (max-width: 900px) {
   .hero .cap { display: none; }
-  .hero .sparki { width: 106px; margin-bottom: 22px; }
+  .hero .tag { margin-top: 24px; }
 }
 @media (max-width: 480px) {
   .cs-head, .cs-sec { padding-left: 16px; padding-right: 16px; }
