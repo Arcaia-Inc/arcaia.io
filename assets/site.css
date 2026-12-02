@@ -4,8 +4,7 @@
    weight; squared buttons and plain labels; espresso for words and buttons; terracotta only where a person must
    act. One backdrop, drawn in this file: a faint grid under a soft warm glow, with a fine grain, on the opening
    band and on the dark closing band. It is meant to be felt, not looked at.
-   No photographs and no pictures of the product: what Sparki does is shown in drawn sheets, with a fictional
-   sample case.
+   No photographs, no pictures of the product and no sample case: what Arcaia and Sparki do is said in words.
 
    Colors follow the Brand Identity Packet; the logo files in assets/brand are the packet's own files (place
    them, never redraw or retype).
@@ -163,7 +162,6 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .sec-head h2, .sec-head .lede { grid-column: 2; max-width: 17em; }
 .sec-head .lede { max-width: 30em; margin-top: 18px; }
 .in-margin { margin-left: var(--margin); }
-.more { margin-top: 44px; }
 @media (max-width: 900px) {
   :root { --margin: 0px; }
   .sec-head { display: block; margin-bottom: 32px; }
@@ -258,48 +256,18 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 
 /* ---------------- movement ----------------
    Nothing on a page waits to be scrolled to before it shows: the old site's rising sections (.rv) are left out, so
-   the class does nothing here. The few movements that remain (a button's arrow, the menu, the miniature) stop for a
+   the class does nothing here. The few movements that remain (a button, the menu, a folded bio's mark) stop for a
    visitor who asked for less motion. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
 /* =====================================================================================================
-   Drawn cards: small illustrations of what Sparki does, with a fictional sample case. Not pictures of the
-   product. Used in the home page's opening and on the Product page.
-   ===================================================================================================== */
-.card { background: #fff; border: 1px solid var(--line-2); border-radius: 8px; padding: 20px 22px; color: var(--ink); text-align: left; }
-.card .ct { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; font-weight: 500; font-size: 15px; margin-bottom: 10px; }
-.card .ct small { font-size: 12.5px; color: var(--ink-3); font-weight: 400; white-space: nowrap; }
-.card .note { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
-.card .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.card .pill { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; background: var(--paper); border-radius: 10px; padding: 11px 14px; font-size: 14px; }
-.card .pill b { font-weight: 500; }
-.card .vline { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
-.card .vline em { margin-left: auto; font-style: normal; font-size: 12.5px; color: var(--ink-3); text-align: right; }
-.card .cmp { display: grid; grid-template-columns: 1.05fr 1.2fr 1.2fr; gap: 8px; align-items: center; padding: 8px; font-size: 13.5px; color: var(--ink-2); border-radius: 8px; }
-.card .cmp b { font-weight: 500; font-size: 13px; color: var(--ink); }
-.card .cmp.h, .card .cmp.h b { font-size: 12px; font-weight: 400; color: var(--ink-3); }
-.card .cmp.diff { background: rgba(193, 91, 59, 0.08); }
-.card .cmp .bad { color: var(--terra-text); }
-.card .ready { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 11px 13px; border-radius: 10px; background: var(--go-soft); color: #2f5235; font-weight: 500; font-size: 14.5px; }
-/* Three small signs: done (a green tick), needs a person (the terracotta dot), still to come (a ring). */
-.ok, .x, .o { width: 16px; height: 16px; border-radius: 50%; flex: none; position: relative; display: inline-block; }
-.ok { background: var(--go); }
-.ok::after { content: ""; position: absolute; left: 5.5px; top: 3px; width: 4px; height: 7.5px; border: solid #fff; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
-.x { background: var(--terra); }
-.o { border: 1.6px solid var(--line-2); }
-.ticks li { position: relative; padding-left: 28px; margin-top: 10px; font-size: 16px; color: var(--ink-2); }
-.ticks li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 12px; height: 7px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(-45deg); }
-
-/* =====================================================================================================
-   Home
+   Home, Sparki, Company
    ===================================================================================================== */
 
 /* ---------------- home, from the Figma frame "Home · 1440" ----------------
-   The company's page. No picture of the product and no sample case: words, the brand's two logos, the backdrop.
-   The rules below this block (the earlier opening, the miniature, the six steps, the figure) are used by no part
-   of the home page any more; they leave together with the Sparki page's drawn cards. */
+   The company's page. No picture of the product and no sample case: words, the brand's two logos, the backdrop. */
 .hm-open .panel-in { display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(36px, 4.4vw, 64px); min-height: clamp(500px, calc(100svh - 77px), 860px); padding-top: clamp(56px, 6.7vw, 96px); padding-bottom: clamp(40px, 4.4vw, 64px); }
 /* One line of the statement fills the width down to a phone: 8.7 is the line's width in ems, with a little air. */
 .hm-open h1 { font-size: clamp(30px, calc((100vw - 2 * var(--gut)) / 8.7), 128px); font-weight: 500; line-height: 0.969; letter-spacing: -0.045em; }
@@ -380,283 +348,78 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
   .hm-three p { font-size: 16.5px; line-height: 1.6; }
 }
 
-/* ---------------- home: the opening ---------------- */
-.hero .panel-in { padding-top: clamp(44px, 6vw, 84px); padding-bottom: clamp(64px, 6.4vw, 92px); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 48px; align-items: center; }
-.hero-copy { max-width: 590px; }
-/* The title is the product's own name, as its logo: the company's name is in the header above it. */
-.hero h1.product { margin: 20px 0 0; line-height: 0; }
-.hero h1.product img { width: clamp(190px, 20vw, 272px); height: auto; margin-left: clamp(-17px, -1.25vw, -12px); } /* the logo file has air at its left; this sets its mark on the text's edge */
-.hero .tag { color: var(--ink); font-size: clamp(25px, 2.7vw, 36px); font-weight: 500; letter-spacing: -0.018em; line-height: 1.14; margin-top: 30px; max-width: 15em; }
-.hero .sub { font-size: clamp(17.5px, 1.4vw, 18.5px); line-height: 1.55; max-width: 29em; margin-top: 18px; color: var(--ink-2); }
-/* One sheet: a sample case from its note to its package, the three things Sparki does in between. */
-.case-sheet { padding: 0; width: 100%; max-width: 500px; justify-self: end; box-shadow: 0 30px 70px rgba(43, 32, 23, 0.1); }
-.cs-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 24px 18px; border-bottom: 1px solid var(--line); }
-.cs-head b { display: block; font-size: 17px; font-weight: 500; }
-.cs-head small { font-size: 13px; color: var(--ink-3); }
-.cs-sec { padding: 16px 24px 14px; border-bottom: 1px solid var(--line); }
-.cs-sec:last-child { border-bottom: 0; padding-bottom: 20px; }
-.cs-sec .ct { font-size: 14.5px; margin-bottom: 8px; }
-.cs-sec .vline { font-size: 14px; padding: 9px 0; }
-.cs-sec .vline:first-of-type { border-top: 0; }
-.hero .cap { position: absolute; right: calc(var(--gut) - var(--edge)); bottom: 18px; z-index: 1; font-size: 12.5px; font-weight: 400; }
-@media (max-width: 1180px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
-  .case-sheet { justify-self: start; }
-  .hero .panel-in { padding-bottom: 72px; }
+/* ---------------- the Sparki page and the Company page, from the Figma frames "Sparki · 1440" and "Company · 1440" ----------------
+   The same language as the home page, and several of its pieces (.hm-sec, .hm-head, .hm-big, .hm-lede, .hm-foot,
+   .hm-paper, .hm-closing). What is these pages' own starts with pg-. No picture of the product, no sample case. */
+
+/* The opening: shorter than the home page's. The backdrop is the home page's, cut off where this band ends, so
+   its lights are placed in pixels from the top and not as a share of the band's height. */
+.pg-open .panel-in { padding-top: clamp(56px, 7.2vw, 104px); padding-bottom: clamp(40px, 4.4vw, 64px); }
+.pg-open .panel::before {
+  background-image: var(--grain),
+    radial-gradient(ellipse 38.2% 480px at 78% 261px, rgba(193, 91, 59, 0.2) 0%, rgba(193, 91, 59, 0.2) 30%, rgba(193, 91, 59, 0.1) 64%, transparent 100%),
+    radial-gradient(ellipse 36% 440px at 52% 782px, rgba(214, 160, 70, 0.2) 0%, rgba(214, 160, 70, 0.2) 34%, rgba(214, 160, 70, 0.1) 62%, transparent 100%),
+    radial-gradient(ellipse 27.8% 370px at 100% 749px, rgba(63, 95, 122, 0.09) 0%, rgba(63, 95, 122, 0.09) 40%, transparent 100%);
 }
-@media (max-width: 900px) {
-  .hero .cap { display: none; }
-  .hero .tag { margin-top: 24px; }
+.pg-open .panel::after {
+  -webkit-mask-image: radial-gradient(ellipse 64% 757px at var(--gx) 379px, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
+  mask-image: radial-gradient(ellipse 64% 757px at var(--gx) 379px, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
 }
-@media (max-width: 480px) {
-  .cs-head, .cs-sec { padding-left: 16px; padding-right: 16px; }
-  .card .cmp { font-size: 12.5px; padding: 7px 6px; gap: 6px; }
-  .card .cmp b { font-size: 12px; }
-  .cs-sec .vline em { display: none; }
-}
+.pg-open .sparki { width: 150px; height: auto; margin-bottom: 28px; }
+.pg-open .label { margin-bottom: 28px; }
+/* The longer of the two titles ("The people behind Arcaia.") is 11.5 ems wide: both stay on one line down to a tablet. */
+.pg-open h1 { font-size: clamp(40px, calc((100vw - 2 * var(--gut)) / 11.9), 104px); font-weight: 500; line-height: 1; letter-spacing: -0.042em; font-optical-sizing: none; }
+.pg-open .stop { color: var(--terra); }
+.pg-open .hm-foot { margin-top: clamp(36px, 3.9vw, 56px); }
 
-/* ---------------- home: prepare a case in four clicks ----------------
-   A working miniature with a fictional sample case (assets/home.js runs it). It is drawn for this website: it
-   says what Sparki does, and is not a picture of the product's screens. */
-.app { position: relative; display: grid; grid-template-columns: 60px minmax(0, 1fr); height: 600px; background: #fff; border: 1px solid var(--line-2); border-radius: 8px; box-shadow: 0 24px 60px rgba(43, 32, 23, 0.07); overflow: hidden; font-size: 13.5px; line-height: 1.45; color: var(--ink); }
-.app:focus-visible { outline-offset: 4px; border-radius: 12px; }
-.app .rail { background: var(--paper); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 0; }
-.app .rail .mono { margin-bottom: 14px; background: var(--ink); border-radius: 9px; }
-.app .rail .mono img { width: 30px; height: 30px; }
-.app .rail span { width: 38px; height: 38px; border-radius: 8px; display: grid; place-items: center; color: var(--ink-3); }
-.app .rail span.on { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
-.app .rail svg { width: 19px; height: 19px; }
-.app .am { display: flex; flex-direction: column; padding: 26px 30px; min-width: 0; }
-.app .ah { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
-.app .ah h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.012em; margin-top: 6px; }
-.app .ah small { color: var(--ink-3); font-size: 13px; }
-.chip-tag { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 4px; background: var(--ivory); color: var(--ink-2); white-space: nowrap; }
-.app .score { text-align: right; }
-.app .score b { font-weight: 500; font-size: 44px; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
-.app .score small { display: block; }
-.app .meter { height: 5px; background: var(--line); border-radius: 3px; margin: 16px 0 0; overflow: hidden; }
-.app .meter i { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 3px; transition: width 1.2s var(--ease); }
-.app .status { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--ink-2); min-height: 19px; }
-.app .status .d { width: 7px; height: 7px; border-radius: 50%; background: var(--terra); }
-.app .stage { position: relative; flex: 1; margin-top: 18px; min-height: 0; }
-.app .pane { position: absolute; inset: 0; opacity: 0; transform: translateY(14px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); pointer-events: none; visibility: hidden; }
-.app .pane.on { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
-/* The button to press next carries a ring that breathes: "follow the glowing ring". */
-.hot { position: relative; display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; font-weight: 500; font-size: 14.5px; padding: 14px 22px; border-radius: 6px; transition: background 0.25s; }
-.hot:hover { background: #45362a; }
-.hot::after { content: ""; position: absolute; inset: -6px; border-radius: 6px; border: 2px solid var(--terra); animation: pulse 1.8s var(--ease) infinite; pointer-events: none; }
-.hot.quiet::after { display: none; }
-.hot:disabled { cursor: default; }
-@keyframes pulse { 0% { opacity: 0.95; transform: scale(0.97); } 100% { opacity: 0; transform: scale(1.14); } }
-.sec-btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; padding: 13px 18px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px rgba(43, 32, 23, 0.28); background: #fff; }
-.sec-btn:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
-.app .src { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--line-2); color: var(--ink-2); background: #fff; white-space: nowrap; }
-.app .src svg { width: 12px; height: 12px; }
-.app button.src.on { border-color: var(--ink); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.app .srcs { display: flex; gap: 8px; flex-wrap: wrap; }
+/* the six steps: a row each, in words */
+.pg-steps > li { display: grid; grid-template-columns: 120px 500px 1fr; align-items: start; padding: 40px 0; border-top: 1px solid var(--line-2); }
+.pg-steps > li:last-child { border-bottom: 1px solid var(--line-2); }
+.pg-steps .n { font-size: 14px; font-weight: 500; line-height: 40px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.pg-steps h3 { font-size: clamp(23px, 2.25vw, 32px); line-height: 1.25; letter-spacing: -0.026em; max-width: 440px; }
+.pg-steps p { font-size: 18px; line-height: 29px; }
+.pg-points { margin-top: 20px; }
+.pg-points li { position: relative; padding-left: 26px; font-size: 16.5px; line-height: 26px; color: var(--ink-2); }
+.pg-points li + li { margin-top: 8px; }
+.pg-points li::before { content: ""; position: absolute; left: 0; top: 12px; width: 12px; height: 1.5px; background: var(--ink); }
 
-/* step 1: the files and where they go */
-.app .drop2 { height: 100%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 14px 24px; align-items: center; }
-.app .pile { position: relative; width: 300px; height: 210px; justify-self: center; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; transition: transform 0.5s var(--ease), opacity 0.4s; border-radius: 8px; }
-.app .pile.drag { cursor: grabbing; transition: none; z-index: 5; }
-.app .pile.gone { opacity: 0; pointer-events: none; }
-.app .file { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #fff; border: 1px solid var(--line-2); border-radius: 9px; font: 500 12.5px/1 var(--grotesk); color: var(--ink-2); box-shadow: 0 4px 10px rgba(43, 32, 23, 0.06); position: absolute; left: calc(50% + var(--x)); top: calc(50% + var(--y)); transform: translate(-50%, -50%) rotate(var(--r)); transition: transform 0.4s var(--ease); white-space: nowrap; }
-.app .file svg { width: 14px; height: 14px; color: var(--ink-3); }
-.app .pile:hover .file { transform: translate(-50%, -50%) rotate(calc(var(--r) * 1.6)) translateY(calc(var(--y) * 0.12)); }
-.app .pile-n { position: absolute; right: 4px; top: -4px; background: var(--terra); color: #fff; font: 500 12px/1 var(--sans); padding: 6px 10px; border-radius: 999px; }
-.app .target { height: 210px; border: 1.5px dashed var(--terra); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; background: var(--paper); transition: background 0.25s, transform 0.25s var(--ease); color: var(--ink-2); }
-.app .target svg { width: 26px; height: 26px; margin-bottom: 4px; color: var(--terra); }
-.app .target b { font-size: 15px; color: var(--ink); }
-.app .target small { font-size: 12.5px; color: var(--ink-3); }
-.app .target.over { background: rgba(193, 91, 59, 0.08); transform: scale(1.02); }
-.app .drop-hint { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; font-size: 14.5px; color: var(--ink-2); text-align: center; padding-bottom: 8px; }
+/* around the case: eight names, a sentence each */
+.pg-also { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px 40px; margin-top: clamp(44px, 5vw, 72px); }
+.pg-also > div { border-top: 1.5px solid var(--ink); padding-top: 24px; }
+.pg-also dt { font-size: 22px; font-weight: 500; line-height: 30px; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 10px; font-optical-sizing: none; }
+.pg-also dd { font-size: 16.5px; line-height: 26px; color: var(--ink-2); }
 
-/* the documents being read */
-.app .reads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.app .rr { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; opacity: 0; transform: translateY(10px); transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
-.app .rr.in { opacity: 1; transform: none; }
-.app .rr .ic { width: 30px; height: 30px; border-radius: 8px; background: var(--ivory); display: grid; place-items: center; }
-.app .rr .ic svg { width: 15px; height: 15px; color: var(--ink-2); }
-.app .rr b { display: block; font-weight: 500; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.app .rr small { display: block; font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.app .st { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-2); border-top-color: var(--ink); animation: spin 0.8s linear infinite; }
-.app .rr.done .st { animation: none; border: 0; background: var(--go); position: relative; }
-.app .rr.done .st::after { content: ""; position: absolute; left: 7px; top: 4px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-@keyframes spin { to { transform: rotate(360deg); } }
-.app .rsum { margin-top: 16px; display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-radius: 8px; background: var(--paper); border: 1px solid var(--line); font-weight: 500; opacity: 0; transform: translateY(8px); transition: 0.45s var(--ease); }
-.app .rsum.in { opacity: 1; transform: none; }
-.app .rsum .d { width: 8px; height: 8px; border-radius: 50%; background: var(--terra); flex: none; }
+/* the team, directly under the page's title; its entries are styled further down (.people, .person) */
+.pg-team > .wrap { padding-top: clamp(64px, 7.8vw, 112px); }
+.pg-team h2.label { font-size: 14px; line-height: 1.4; letter-spacing: 0; margin-bottom: 40px; }
 
-/* step 2: the one thing that needs a person, beside its page */
-.app .review { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; height: 100%; }
-.app .doc { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; min-height: 0; }
-.app .doc .dh { display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 13px; }
-.app .doc .dh small { color: var(--ink-3); font-weight: 400; }
-.app .sheet { position: relative; flex: 1; margin-top: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 16px; overflow: hidden; background: #fff; }
-.app .sheet .ttl { font-size: 11px; text-align: center; color: var(--ink-2); padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
-.app .sheet i { display: block; height: 6px; border-radius: 2px; background: #eee7dc; margin: 0 0 10px; }
-.app .sheet .hl { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; padding: 7px 9px; margin: 12px 0 14px; border-radius: 4px; background: rgba(193, 91, 59, 0.09); outline: 1.5px solid var(--terra); outline-offset: 2px; color: var(--ink); }
-.app .sheet .wm { position: absolute; left: -10%; right: -10%; top: 48%; transform: rotate(-26deg); text-align: center; font-size: 13px; color: rgba(43, 32, 23, 0.09); white-space: nowrap; }
-.app .need { border: 1px solid var(--ink); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; background: #fff; }
-.app .need .nt { display: flex; gap: 12px; align-items: flex-start; }
-.app .need .nt .d { width: 9px; height: 9px; border-radius: 50%; background: var(--terra); margin-top: 7px; flex: none; transition: background 0.3s; }
-.app .need .nt b { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
-.app .need p { font-size: 13.5px; color: var(--ink-2); }
-.app .acts { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; padding-left: 6px; }
-.app .rec { display: none; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); padding: 11px 13px; border-radius: 8px; background: var(--ivory); }
-.app .need.resolved { border-color: var(--line-2); }
-.app .need.resolved .nt .d { background: var(--line-2); }
-.app .need.resolved .acts, .app .need.resolved .ask { display: none; }
-.app .need.resolved .rec { display: flex; }
-.app .ask { display: none; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 8px; background: var(--paper); border: 1px solid var(--line); }
-.app .need.asking .ask { display: flex; }
-.app .need.asking .acts, .app .need.asking > p, .app .need.asking .srcs { display: none; }
-.app .ask .to { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-3); }
-.app .ask .hot { align-self: flex-start; margin: 4px 0 4px 6px; }
-.app .bub { align-self: flex-end; max-width: 92%; background: var(--ink); color: #fff; border-radius: 8px 14px 4px 14px; padding: 10px 12px; font-size: 13px; }
-.app .bub small { display: block; color: rgba(255, 255, 255, 0.76); margin-top: 6px; font-size: 11.5px; }
-.app .bub.them { align-self: flex-start; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px 14px 14px 4px; }
-.app .bub.them small { color: var(--ink-3); }
-.app .att { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 11.5px; }
-.app .ask .hide { display: none; }
-
-/* step 3: the forms */
-.app .fhead { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 6px 6px 0 0; }
-.app .fhead p { font-size: 13px; color: var(--ink-3); }
-.app .forms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
-.app .form { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
-.app .form .fh { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.app .form .fh b { font-size: 14.5px; }
-.app .form .fh span { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.app .fr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 9px 0; border-bottom: 1px solid #f2ede5; align-items: center; }
-.app .fr:last-child { border-bottom: 0; }
-.app .fr small { grid-column: 1 / -1; font-size: 11px; color: var(--ink-3); }
-.app .fr .v { font-size: 13px; font-weight: 500; min-height: 18px; position: relative; white-space: nowrap; overflow: hidden; }
-.app .fr .v:empty::before { content: ""; position: absolute; left: 0; top: 5px; width: 62%; height: 8px; border-radius: 2px; background: #f0eae1; }
-.app .fr .src { opacity: 0; transform: translateX(-6px); transition: 0.35s var(--ease); font-size: 10.5px; padding: 4px 7px; }
-.app .fr.f .src { opacity: 1; transform: none; }
-.app .ready { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 13px 16px; border-radius: 8px; background: var(--go-soft); color: #2f5235; font-weight: 500; opacity: 0; transform: translateY(8px); transition: 0.5s var(--ease); }
-.app .ready.in { opacity: 1; transform: none; }
-.app .ready small { margin-left: auto; font-weight: 500; color: #2f5235; font-size: 12.5px; }
-
-/* step 4: the package */
-.app .pkgwrap { position: relative; height: 100%; }
-.app .pkg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; height: 100%; align-items: center; transition: filter 0.5s, opacity 0.5s; }
-.app .pkgwrap:not(.built) .pkg { filter: blur(3px); opacity: 0.45; }
-.app .stack { position: relative; height: 330px; }
-.app .sh { position: absolute; left: 8%; width: 66%; height: 84%; background: #fff; border: 1px solid var(--line-2); border-radius: 6px; box-shadow: 0 10px 20px rgba(43, 32, 23, 0.06); padding: 16px; opacity: 0; transform: translateY(-30px) rotate(-2deg); transition: opacity 0.45s var(--ease), transform 0.55s var(--ease); }
-.app .sh.in { opacity: 1; transform: translate(calc(var(--k) * 3px), calc(var(--k) * 8px)); }
-.app .sh i { display: block; height: 5px; background: #efe8de; border-radius: 2px; margin-bottom: 8px; }
-.app .sh b { display: block; font-size: 12px; margin-bottom: 12px; }
-.app .sh .tb { position: absolute; right: -34px; top: calc(12px + var(--k) * 34px); width: 34px; height: 28px; border-radius: 0 6px 6px 0; background: var(--sand); font: 500 10.5px/28px var(--grotesk); text-align: center; color: var(--ink-2); }
-.app .plist { display: flex; flex-direction: column; gap: 6px; }
-.app .plist li { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 9px 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; opacity: 0.35; transition: opacity 0.4s; }
-.app .plist li.in { opacity: 1; }
-.app .plist .n { font-size: 12px; color: var(--ink-3); }
-.app .plist small { color: var(--ink-3); font-size: 12px; }
-.app .pbadges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; opacity: 0; transition: 0.5s var(--ease); }
-.app .pbadges.in { opacity: 1; }
-.app .pb { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 8px 11px; border-radius: 6px; background: var(--ivory); color: var(--ink-2); }
-.app .pkg-go { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 0.4s; }
-.app .pkg-go.gone { opacity: 0; pointer-events: none; visibility: hidden; }
-
-/* the end: your time beside Sparki's estimate of a paralegal's */
-.app .done-o { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(255, 255, 255, 0.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.6s var(--ease), visibility 0s linear 0.6s; }
-/* It can be reached the moment it opens, so the keyboard's focus can go to its button at once. */
-.app .done-o.on { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity 0.6s var(--ease), visibility 0s; }
-.app .done-c { text-align: center; max-width: 470px; padding: 24px; }
-.app .done-c .big-ok { width: 60px; height: 60px; border-radius: 50%; background: var(--go); margin: 0 auto 22px; position: relative; }
-.app .done-c .big-ok::after { content: ""; position: absolute; left: 22px; top: 13px; width: 13px; height: 25px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
-.app .done-c h3 { font-size: 30px; font-weight: 500; letter-spacing: -0.015em; }
-.app .done-c p { margin-top: 12px; font-size: 16px; }
-.app .done-c .fine { font-size: 12.5px; color: var(--ink-3); margin-top: 8px; }
-.app .done-c .row { display: flex; justify-content: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
-.app .done-c .row .btn { padding: 15px 22px; font-size: 14.5px; }
-
-/* the four steps under the miniature */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 26px; }
-.steps li { display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 500; color: var(--ink-3); padding: 18px 12px 0 0; border-top: 1.5px solid var(--line-2); transition: color 0.4s, border-color 0.4s; }
-.steps li .n { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line-2); display: grid; place-items: center; font: 500 13px var(--grotesk); flex: none; background: #fff; }
-.steps li.on { color: var(--ink); border-top-color: var(--ink); }
-.steps li.on .n { background: var(--terra); border-color: var(--terra); color: #fff; }
-.steps li.done { color: var(--ink); border-top-color: var(--ink); }
-.steps li.done .n { background: var(--ink); border-color: var(--ink); color: #fff; }
-.again { display: flex; justify-content: flex-end; margin-top: 14px; }
-.again button { font-size: 13.5px; font-weight: 500; color: var(--ink-2); border-bottom: 1px solid var(--line-2); padding: 6px 0; }
+/* the first product, on the Company page: its name beside who it is for */
+.pg-first { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; }
+.pg-first h2 { max-width: 560px; }
+.pg-words { max-width: 620px; padding-top: 48px; }
+.pg-words p { font-size: clamp(17.5px, 1.4vw, 20px); line-height: 1.6; margin-bottom: 36px; }
 
 @media (max-width: 1100px) {
-  .app { height: auto; }
-  .app .am { min-height: 600px; }
+  .pg-steps > li { grid-template-columns: 64px minmax(0, 0.8fr) minmax(0, 1fr); column-gap: 24px; }
+  .pg-also { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 760px) {
-  .app { grid-template-columns: 1fr; }
-  .app .rail { display: none; }
-  .app .am { padding: 18px 16px; min-height: 0; }
-  .app .ah h3 { font-size: 20px; max-width: 11em; }
-  .app .score b { font-size: 34px; }
-  .app .score small { display: none; }
-  .app .stage { flex: none; }
-  .app .pane { position: relative; inset: auto; display: none; }
-  .app .pane.on { display: block; }
-  .app .drop2 { grid-template-columns: 1fr; gap: 10px; }
-  .app .pile { width: 250px; height: 170px; }
-  .app .file { font-size: 10.5px; padding: 7px 8px; gap: 6px; }
-  .app .file svg { width: 12px; height: 12px; }
-  .app .target { height: 96px; }
-  .app .target svg { display: none; }
-  .app .reads { grid-template-columns: 1fr; }
-  .app .reads .rr:nth-child(n+6) { display: none; }
-  .app .review { grid-template-columns: 1fr; height: auto; }
-  .app .doc { height: 210px; }
-  .app .fhead { flex-direction: column; align-items: flex-start; padding-left: 6px; }
-  .app .forms { grid-template-columns: 1fr; }
-  .app .form .fr:nth-child(n+5) { display: none; }
-  .app .pkg { grid-template-columns: 1fr; height: auto; }
-  .app .stack { height: 230px; }
-  .app .pkgwrap { min-height: 420px; }
-  .app .ready { flex-wrap: wrap; }
-  .app .ready small { margin-left: 28px; width: 100%; }
-  .steps { grid-template-columns: 1fr 1fr; gap: 0 12px; }
-  .steps li { font-size: 13.5px; padding: 14px 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hot::after { animation: none; opacity: 0.9; }
-  .app .st { animation: none; }
-}
-
-/* ---------------- home: how Sparki works, six steps on one line ---------------- */
-.six { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--ink); }
-.six li { padding: 22px 26px 0 0; }
-.six .n { font-size: 13.5px; font-weight: 500; color: var(--ink-3); display: block; margin-bottom: 26px; font-variant-numeric: tabular-nums; }
-.six h3 { margin-bottom: 8px; }
-.six p { font-size: 14.5px; line-height: 1.55; }
-@media (max-width: 1100px) {
-  /* Three to a line, on two lines. */
-  .six { grid-template-columns: repeat(3, 1fr); border-top: 0; row-gap: 40px; }
-  .six li { border-top: 1px solid var(--ink); }
-}
-@media (max-width: 640px) {
-  .six { grid-template-columns: 1fr; row-gap: 0; }
-  .six li { padding: 18px 0 24px; display: grid; grid-template-columns: 44px 1fr; }
-  .six .n { margin: 3px 0 0; grid-row: span 2; }
-}
-
-/* ---------------- home: what Sparki gives back, one figure ---------------- */
-.back-in { display: grid; grid-template-columns: var(--margin) auto 1fr; align-items: center; }
-.back-in .label { align-self: start; padding-top: 13px; }
-.back .fig { display: flex; align-items: baseline; gap: 10px; color: var(--ink); padding-right: 56px; margin-right: 56px; border-right: 1px solid var(--line-2); }
-.back .fig b { font-weight: 400; font-size: clamp(92px, 8.6vw, 116px); line-height: 1; letter-spacing: -0.015em; }
-.back .fig span { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
-.back .say { font-size: clamp(18.5px, 1.6vw, 21px); line-height: 1.45; color: var(--ink); max-width: 25em; font-weight: 500; }
-.back .fine { font-size: 14px; color: var(--ink-3); margin-top: 12px; max-width: 38em; }
 @media (max-width: 900px) {
-  .back-in { display: block; }
-  .back-in .label { padding: 0 0 12px; }
-  .back .fig { border: 0; margin: 0 0 8px; padding: 0; }
+  .pg-first { flex-direction: column; }
+  .pg-words { padding-top: 0; }
+}
+@media (max-width: 700px) {
+  .pg-steps > li { grid-template-columns: 44px 1fr; column-gap: 0; padding: 28px 0; }
+  .pg-steps .n { line-height: 30px; }
+  .pg-steps .w { grid-column: 2; margin-top: 10px; }
+  .pg-steps p { font-size: 16.5px; line-height: 1.6; }
+  .pg-points li { font-size: 15.5px; line-height: 24px; }
+  .pg-points li::before { top: 11px; }
+}
+@media (max-width: 560px) {
+  .pg-also { grid-template-columns: 1fr; gap: 36px; }
 }
 
-/* ---------------- home: trust, three lines ---------------- */
+/* ---------------- three lines, each with a small sign (Security) ---------------- */
 .three > div { display: grid; grid-template-columns: 68px 300px 1fr; align-items: center; padding: 22px 0; border-top: 1px solid var(--line-2); }
 .three > div:last-child { border-bottom: 1px solid var(--line-2); }
 .three svg { width: 44px; height: 44px; padding: 11px; border-radius: 6px; background: #f4eee4; color: var(--ink); }
@@ -668,66 +431,10 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 }
 
 /* =====================================================================================================
-   Product
-   ===================================================================================================== */
-
-/* ---------------- product: the six steps as a line to jump from ---------------- */
-.jump { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--ink); }
-.jump a { display: block; padding: 20px 12px 6px 0; font-weight: 500; font-size: 16px; }
-.jump a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.jump .n { font-size: 13.5px; color: var(--ink-3); display: block; font-weight: 500; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
-.jump-sec > .wrap { padding-top: clamp(44px, 5vw, 64px); padding-bottom: clamp(40px, 5vw, 64px); }
-.scope { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: space-between; margin-top: 36px; font-size: 15px; color: var(--ink-2); }
-.scope .label { align-self: center; }
-
-/* ---------------- product: one step, its words beside its drawn card ---------------- */
-.steps-sec > .wrap { padding-top: 0; padding-bottom: 0; }
-.steps-sec + .sec > .wrap { border-top: 1px solid var(--line-2); }
-.step { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 80px); align-items: center; padding: clamp(52px, 6.4vw, 84px) 0; border-top: 1px solid var(--line-2); }
-.step.flip { grid-template-columns: 6fr 5fr; }
-.step.flip .st { order: 2; }
-.step .n { font-size: 13.5px; font-weight: 500; color: var(--ink-3); display: block; margin-bottom: 18px; font-variant-numeric: tabular-nums; }
-.step h2 { font-size: clamp(27px, 2.9vw, 38px); margin-bottom: 16px; max-width: 15em; }
-.step .st > p { font-size: 17.5px; max-width: 30em; }
-.step .ticks { margin-top: 18px; }
-.draw { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; background: #f4eee4; border-radius: 8px; padding: clamp(16px, 3.4vw, 44px); }
-
-/* ---------------- product: around the case, a short list ---------------- */
-.also { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 36px; }
-.also > div { padding: 20px 0 22px; border-top: 1px solid var(--line-2); }
-.also dt { font-weight: 500; font-size: 16px; margin-bottom: 4px; }
-.also dd { font-size: 15px; color: var(--ink-2); line-height: 1.5; }
-
-@media (max-width: 1000px) {
-  .also { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 900px) {
-  .jump { grid-template-columns: repeat(3, 1fr); border-top: 0; row-gap: 22px; }
-  .jump li { border-top: 1px solid var(--ink); }
-  .jump a { padding-top: 16px; font-size: 15px; }
-  .step, .step.flip { grid-template-columns: minmax(0, 1fr); }
-  .step.flip .st { order: 0; }
-}
-@media (max-width: 560px) {
-  .also { grid-template-columns: 1fr; }
-  .card .vline em { font-size: 12px; }
-}
-
-/* =====================================================================================================
    Security, Company, Demo
    ===================================================================================================== */
 
-/* ---------------- numbered lines (what we believe) ---------------- */
-.rows > div { display: grid; grid-template-columns: 68px 300px 1fr; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line-2); }
-.rows > div:last-child { border-bottom: 1px solid var(--line-2); }
-.rows .n { font-size: 13.5px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.rows p { font-size: 16px; }
-@media (max-width: 1000px) {
-  .rows > div { grid-template-columns: 44px 1fr; padding: 18px 0; }
-  .rows p { grid-column: 2; font-size: 15.5px; margin-top: 4px; }
-}
 .aside { font-size: 15px; color: var(--ink-3); margin-top: 28px; max-width: 46em; }
-.stance { font-size: clamp(17.5px, 1.5vw, 20px); line-height: 1.6; max-width: 36em; }
 
 /* ---------------- security: how Sparki writes, three examples ---------------- */
 .writes > div { display: grid; grid-template-columns: 180px 1.25fr 1fr; gap: 10px 32px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line-2); }

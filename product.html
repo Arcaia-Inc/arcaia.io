@@ -40,119 +40,87 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="product-title">
+    <!-- The page's opening: the product's name, its line, one sentence and one button. No picture of the product. -->
+    <section class="pg-open" aria-labelledby="product-title">
       <div class="panel">
         <div class="panel-in">
-          <img class="sparki" src="assets/brand/sparki-lockup-light.svg" alt="Sparki" width="174" height="60">
+          <img class="sparki" src="assets/brand/sparki-lockup-light.svg" alt="Sparki" width="150" height="52">
           <p class="label">The AI case workspace for immigration law firms</p>
-          <h1 id="product-title">One case, start to finish.</h1>
-          <p class="lede">One place for every case, from the attorney's strategy note to USCIS's receipt notice. Your staff confirm. Your attorneys decide.</p>
-          <div class="actions"><a class="btn btn-dark" href="demo.html">Request a demo</a></div>
+          <h1 id="product-title">One case, start to finish<span class="stop">.</span></h1>
+          <div class="hm-foot">
+            <p>One place for every case, from the attorney's strategy note to USCIS's receipt notice. Your staff confirm. Your attorneys decide.</p>
+            <div class="actions"><a class="btn btn-dark" href="demo.html">Request a demo</a></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- The six steps as one line: each leads to its part of the page. -->
-    <section class="sec flush jump-sec" aria-label="The six steps">
+    <!-- The six steps, in words: each told once. -->
+    <section class="hm-sec" id="features" aria-labelledby="steps-title">
       <div class="wrap">
-        <ol class="jump">
-          <li><a href="#open"><span class="n">01</span>Open</a></li>
-          <li><a href="#collect"><span class="n">02</span>Collect</a></li>
-          <li><a href="#cross-check"><span class="n">03</span>Cross-check</a></li>
-          <li><a href="#forms"><span class="n">04</span>Forms</a></li>
-          <li><a href="#package"><span class="n">05</span>Package</a></li>
-          <li><a href="#after-filing"><span class="n">06</span>After filing</a></li>
-        </ol>
-        <div class="scope">
-          <p>Sparki starts with marriage-based green cards, where the I-130 and the I-485 are filed together.</p>
-          <p class="label">Illustrations, with a fictional sample case</p>
+        <div class="hm-head">
+          <div>
+            <p class="label">The six steps</p>
+            <h2 class="hm-big" id="steps-title">From your strategy<br> to your signature.</h2>
+          </div>
+          <p class="hm-lede">Sparki starts with marriage-based green cards, where the I-130 and the I-485 are filed together.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- Each step told once, its words beside a drawn card. Drawn for this website: not pictures of the product. -->
-    <section class="steps-sec" id="features" aria-label="What Sparki does, step by step">
-      <div class="wrap">
-        <article class="step" id="open" aria-labelledby="open-title">
-          <div class="st">
+        <ol class="pg-steps">
+          <li id="open">
             <span class="n">01</span>
-            <h2 id="open-title">A case opens from your own note.</h2>
-            <p>Write your strategy as you would brief a paralegal. Sparki turns it into the forms, the documents to collect, the client's to-dos and the dates, and waits for you to confirm.</p>
-            <ul class="ticks"><li>The first message drafted in your client's language</li><li>Nothing reaches the client before you confirm the plan</li></ul>
-          </div>
-          <figure class="draw" aria-hidden="true">
-            <div class="card"><div class="ct">Your note<small>New case</small></div><p class="note">Marriage case, adjust status here. I-130 with I-485, I-765 and I-131. She entered on a B-2 in 2023. Get the final divorce decree from her first marriage.</p></div>
-            <div class="card"><div class="ct">The plan<small>For you to confirm</small></div><div class="grid2"><span class="pill">Forms<b>4</b></span><span class="pill">Documents to collect<b>11</b></span><span class="pill">Client to-dos<b>6</b></span><span class="pill">First message<b>ES</b></span></div></div>
-          </figure>
-        </article>
-        <article class="step flip" id="collect" aria-labelledby="collect-title">
-          <div class="st">
+            <h3>A case opens from your own note.</h3>
+            <div class="w">
+              <p>Write your strategy as you would brief a paralegal. Sparki turns it into the forms, the documents to collect, the client's to-dos and the dates, and waits for you to confirm.</p>
+              <ul class="pg-points"><li>The first message drafted in your client's language</li><li>Nothing reaches the client before you confirm the plan</li></ul>
+            </div>
+          </li>
+          <li id="collect">
             <span class="n">02</span>
-            <h2 id="collect-title">Documents named, checked and filed.</h2>
-            <p>Add files from anywhere. Sparki identifies whose each one is and what it is, names it, and files it to the right case for your staff to confirm.</p>
-            <ul class="ticks"><li>Phone photos, scans and email attachments, read the same way</li><li>Clients' uploads checked before anyone opens them</li><li>An unreadable page is sent back at once, in words your firm set in advance</li></ul>
-          </div>
-          <figure class="draw" aria-hidden="true">
-            <div class="card"><div class="ct">Upload check<small>In seconds</small></div><div class="vline"><span class="ok"></span>Legible<em>Yes</em></div><div class="vline"><span class="ok"></span>Complete<em>All pages</em></div><div class="vline"><span class="ok"></span>Document<em>Birth certificate</em></div><div class="vline"><span class="ok"></span>Person<em>Mariana Reyes Castillo</em></div><div class="vline"><span class="ok"></span>Filed to<em>Whitfield &amp; Reyes Castillo</em></div></div>
-          </figure>
-        </article>
-        <article class="step" id="cross-check" aria-labelledby="cross-check-title">
-          <div class="st">
+            <h3>Documents named, checked and filed.</h3>
+            <div class="w">
+              <p>Add files from anywhere. Sparki identifies whose each one is and what it is, names it, and files it to the right case for your staff to confirm.</p>
+              <ul class="pg-points"><li>Phone photos, scans and email attachments, read the same way</li><li>Clients' uploads checked before anyone opens them</li><li>An unreadable page is sent back at once, in words your firm set in advance</li></ul>
+            </div>
+          </li>
+          <li id="cross-check">
             <span class="n">03</span>
-            <h2 id="cross-check-title">Every page read. Every fact cross-checked.</h2>
-            <p>Names, dates and addresses are compared across every document by tested code. Where two documents disagree, you see one line, with both pages one click away.</p>
-            <ul class="ticks"><li>The package stays locked while two sources disagree</li><li>Each confirmation records who decided, why and when</li></ul>
-          </div>
-          <figure class="draw" aria-hidden="true">
-            <div class="card"><div class="ct">Cross-check<small>8 documents</small></div>
-              <div class="cmp h"><span>Fact</span><b>Passport</b><b>Marriage cert.</b></div>
-              <div class="cmp"><span>Date of birth</span><b>04/18/1995</b><b>04/18/1995</b></div>
-              <div class="cmp"><span>Place of birth</span><b>Guadalajara</b><b>Guadalajara</b></div>
-              <div class="cmp diff"><span>Family name</span><b>REYES CASTILLO</b><b class="bad">REYES CASTILO</b></div>
-              <div class="vline"><span class="x"></span>Name spelled differently on the marriage certificate (p.1). Confirm with the attorney.</div></div>
-          </figure>
-        </article>
-        <article class="step flip" id="forms" aria-labelledby="forms-title">
-          <div class="st">
+            <h3>Every page read. Every fact cross-checked.</h3>
+            <div class="w">
+              <p>Names, dates and addresses are compared across every document by tested code. Where two documents disagree, you see one line, with both pages one click away.</p>
+              <ul class="pg-points"><li>The package stays locked while two sources disagree</li><li>Each confirmation records who decided, why and when</li></ul>
+            </div>
+          </li>
+          <li id="forms">
             <span class="n">04</span>
-            <h2 id="forms-title">Drafted on USCIS's own forms.</h2>
-            <p>The I-130 and I-485 are drafted from the documents, the client's questionnaire and your call notes, then filled into USCIS's official PDF, current edition, with its protection left exactly as USCIS made it.</p>
-            <ul class="ticks"><li>Every answer one click from its document and page</li><li>Only settled answers go in; open ones are listed for you</li><li>Signature boxes always left empty, for ink</li></ul>
-          </div>
-          <figure class="draw" aria-hidden="true">
-            <div class="card"><div class="ct">Form I-485<small>USCIS edition · draft for review</small></div><div class="vline">Family name<em>REYES CASTILLO · Passport p.1</em></div><div class="vline">Date of birth<em>04/18/1995 · Birth cert. p.1</em></div><div class="vline">Last arrival<em>09/04/2023 · Form I-94 p.1</em></div><div class="vline">Signature<em>left empty for ink</em></div></div>
-          </figure>
-        </article>
-        <article class="step" id="package" aria-labelledby="package-title">
-          <div class="st">
+            <h3>Drafted on USCIS's own forms.</h3>
+            <div class="w">
+              <p>The I-130 and I-485 are drafted from the documents, the client's questionnaire and your call notes, then filled into USCIS's official PDF, current edition, with its protection left exactly as USCIS made it.</p>
+              <ul class="pg-points"><li>Every answer one click from its document and page</li><li>Only settled answers go in; open ones are listed for you</li><li>Signature boxes always left empty, for ink</li></ul>
+            </div>
+          </li>
+          <li id="package">
             <span class="n">05</span>
-            <h2 id="package-title">A package ready to sign.</h2>
-            <p>Cover letter, G-28, fees, forms in USCIS's order and tabbed evidence, assembled for you. Sparki marks every place to sign and checks that each signed page came back.</p>
-          </div>
-          <figure class="draw" aria-hidden="true">
-            <div class="card"><div class="ct">Filing package<small>In USCIS's order</small></div><div class="vline"><span class="ok"></span>Cover letter</div><div class="vline"><span class="ok"></span>Form G-28 and filing fees</div><div class="vline"><span class="ok"></span>Forms I-130, I-485, I-765, I-131</div><div class="vline"><span class="ok"></span>Evidence, tabbed A to H</div><div class="vline"><span class="x"></span>2 signed pages to check back in<em>Signature map</em></div></div>
-          </figure>
-        </article>
-        <article class="step flip" id="after-filing" aria-labelledby="after-filing-title">
-          <div class="st">
+            <h3>A package ready to sign.</h3>
+            <div class="w">
+              <p>Cover letter, G-28, fees, forms in USCIS's order and tabbed evidence, assembled for you. Sparki marks every place to sign and checks that each signed page came back.</p>
+            </div>
+          </li>
+          <li id="after-filing">
             <span class="n">06</span>
-            <h2 id="after-filing-title">Followed after filing.</h2>
-            <p>The parcel is tracked until the receipt notice. Every notice is read, every date goes on Today with your firm's lead time, and the next step is put in front of you when it is due.</p>
-          </div>
-          <figure class="draw" aria-hidden="true">
-            <div class="card"><div class="ct">After filing<small>Watched for you</small></div><div class="vline"><span class="ok"></span>Mailed<em>Nov 12</em></div><div class="vline"><span class="ok"></span>Delivered to USCIS<em>Nov 14</em></div><div class="vline"><span class="ok"></span>Receipt notices read<em>Nov 26</em></div><div class="vline"><span class="x"></span>Biometrics appointment, on Today<em>Dec 18</em></div><div class="vline"><span class="o"></span>Interview notice<em>watched</em></div></div>
-          </figure>
-        </article>
+            <h3>Followed after filing.</h3>
+            <div class="w">
+              <p>The parcel is tracked until the receipt notice. Every notice is read, every date goes on Today with your firm's lead time, and the next step is put in front of you when it is due.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="sec" id="around" aria-labelledby="around-title">
+    <section class="hm-sec hm-paper" id="around" aria-labelledby="around-title">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="label dot">Also in Sparki</p>
-          <h2 id="around-title">Everything around the case.</h2>
-        </div>
-        <dl class="also">
+        <p class="label">Also in Sparki</p>
+        <h2 id="around-title">Everything around the case.</h2>
+        <dl class="pg-also">
           <div id="clients"><dt>Messages</dt><dd>One chat per case, in English, Spanish or Chinese. Your staff confirms every message to a client first, and every AI translation is marked as one.</dd></div>
           <div><dt>Today</dt><dd>What to do and know across every case, with your firm's lead time for each kind of date.</dd></div>
           <div><dt>Cases</dt><dd>By whose move it is: the firm, the attorney, the client or USCIS. Nearest date first.</dd></div>
@@ -165,7 +133,7 @@
       </div>
     </section>
 
-    <section class="closing" aria-labelledby="close-title">
+    <section class="closing hm-closing" aria-labelledby="close-title">
       <div class="closing-in">
         <h2 id="close-title">See Sparki at work.</h2>
         <p class="lede">A private, 30-minute walkthrough with Arcaia's founders, shaped around the cases your firm handles.</p>
