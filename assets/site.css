@@ -104,6 +104,8 @@ p { color: var(--ink-2); }
 .btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .btn-light { background: #fff; color: var(--ink); }
 .btn-light:hover { background: var(--ivory); }
+.btn-ghost { box-shadow: inset 0 0 0 1.5px rgba(246, 241, 233, 0.42); color: #f6f1e9; }
+.btn-ghost:hover { box-shadow: inset 0 0 0 1.5px #f6f1e9; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
 
 /* ---------------- header ---------------- */
@@ -213,16 +215,15 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .closing-in { position: relative; overflow: hidden; border-radius: var(--r-panel); background: var(--dark); text-align: center; padding: clamp(84px, 10vw, 136px) 24px clamp(88px, 10.5vw, 144px); }
 .closing-in::before {
   background-image: var(--grain),
-    radial-gradient(ellipse 52% 74% at 50% 118%, rgba(193, 91, 59, 0.44), transparent 72%),
-    radial-gradient(ellipse 36% 62% at 16% 112%, rgba(201, 150, 62, 0.16), transparent 72%),
-    radial-gradient(ellipse 36% 62% at 86% 114%, rgba(63, 95, 122, 0.3), transparent 72%);
+    radial-gradient(ellipse 43.75% 82% at 62% 102%, rgba(193, 91, 59, 0.34) 0%, rgba(193, 91, 59, 0.34) 30%, rgba(193, 91, 59, 0.17) 65%, transparent 100%),
+    radial-gradient(ellipse 35.4% 70% at 30% 5%, rgba(214, 160, 70, 0.16) 0%, rgba(214, 160, 70, 0.16) 22%, rgba(214, 160, 70, 0.08) 61%, transparent 100%);
 }
 .closing-in::after {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(246, 241, 233, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(246, 241, 233, 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: 50% -1px;
-  -webkit-mask-image: radial-gradient(ellipse 62% 100% at 50% 100%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
-  mask-image: radial-gradient(ellipse 62% 100% at 50% 100%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 45% 77% at 50% 50%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 45% 77% at 50% 50%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
 }
 .closing-in > * { position: relative; z-index: 1; }
 .closing h2 { color: #fff; font-size: clamp(30px, 3.6vw, 48px); max-width: 14em; margin: 0 auto; }
@@ -232,15 +233,15 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .closing :focus-visible { outline-color: #fff; }
 
 /* ---------------- footer ---------------- */
-.site-foot { padding: 40px 0 38px; }
+.site-foot { padding: 56px 0; }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 24px 40px; flex-wrap: wrap; }
 .foot-brand { display: flex; align-items: center; gap: 22px; }
 .foot-brand img { width: 122px; height: 36px; }
-.foot nav { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; font-weight: 500; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 10px 36px; font-size: 14.5px; font-weight: 500; }
 .foot nav a { padding: 4px 0; }
 .foot nav a:hover { box-shadow: 0 1.5px 0 var(--ink); }
-.legal { display: flex; justify-content: space-between; gap: 12px 40px; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line-2); }
-.legal p { font-size: 13px; color: var(--ink-3); max-width: 60em; }
+.legal { display: flex; justify-content: space-between; gap: 12px 40px; flex-wrap: wrap; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line-2); align-items: flex-end; }
+.legal p { font-size: 13.5px; line-height: 21px; color: var(--ink-3); max-width: 720px; }
 .legal a { display: inline-block; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 700px) {
   .foot, .foot-brand { flex-direction: column; align-items: flex-start; }
@@ -294,6 +295,90 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 /* =====================================================================================================
    Home
    ===================================================================================================== */
+
+/* ---------------- home, from the Figma frame "Home · 1440" ----------------
+   The company's page. No picture of the product and no sample case: words, the brand's two logos, the backdrop.
+   The rules below this block (the earlier opening, the miniature, the six steps, the figure) are used by no part
+   of the home page any more; they leave together with the Sparki page's drawn cards. */
+.hm-open .panel-in { display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(36px, 4.4vw, 64px); min-height: clamp(500px, calc(100svh - 77px), 860px); padding-top: clamp(56px, 6.7vw, 96px); padding-bottom: clamp(40px, 4.4vw, 64px); }
+/* One line of the statement fills the width down to a phone: 8.7 is the line's width in ems, with a little air. */
+.hm-open h1 { font-size: clamp(30px, calc((100vw - 2 * var(--gut)) / 8.7), 128px); font-weight: 500; line-height: 0.969; letter-spacing: -0.045em; }
+.hm-open .stop { color: var(--terra); }
+/* The frame's wash: three blurred lights, each at full strength across its middle before it fades. */
+.hm-open .panel::before {
+  background-image: var(--grain),
+    radial-gradient(ellipse 38.2% 58.3% at 78% 31.7%, rgba(193, 91, 59, 0.2) 0%, rgba(193, 91, 59, 0.2) 30%, rgba(193, 91, 59, 0.1) 64%, transparent 100%),
+    radial-gradient(ellipse 36% 53.5% at 52% 95%, rgba(214, 160, 70, 0.2) 0%, rgba(214, 160, 70, 0.2) 34%, rgba(214, 160, 70, 0.1) 62%, transparent 100%),
+    radial-gradient(ellipse 27.8% 45% at 100% 91%, rgba(63, 95, 122, 0.09) 0%, rgba(63, 95, 122, 0.09) 40%, transparent 100%);
+}
+/* The frame was drawn with Inter's text cut at every size; without this line the font file switches to its narrower display cut above 28 pixels. */
+.hm-open h1, .hm-sec h2, .hm-sec h3, .hm-closing h2 { font-optical-sizing: none; }
+.hm-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 48px; padding-top: 32px; border-top: 1px solid rgba(43, 32, 23, 0.16); }
+.hm-foot p { font-size: clamp(17.5px, 1.4vw, 20px); line-height: 1.55; max-width: 640px; }
+.hm-foot .actions { margin-top: 0; flex: none; }
+
+.hm-sec > .wrap { padding-top: clamp(72px, 8.9vw, 128px); padding-bottom: clamp(72px, 8.9vw, 128px); }
+.hm-paper { background: var(--paper); }
+.hm-sec .label { margin-bottom: 28px; }
+.hm-sec h2 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1.07; letter-spacing: -0.032em; }
+.hm-sec h2.hm-big { font-size: clamp(30px, calc((100vw - 2 * var(--gut)) / 9.3), 72px); line-height: 1.028; letter-spacing: -0.038em; }
+.hm-sec h2.hm-title { max-width: 760px; }
+
+/* what we believe */
+.hm-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 48px; margin-bottom: clamp(44px, 5.6vw, 80px); }
+.hm-lede { font-size: clamp(17.5px, 1.4vw, 20px); line-height: 1.55; max-width: 440px; }
+.hm-lines li { display: grid; grid-template-columns: 120px 500px 1fr; align-items: start; padding: 30px 0; border-top: 1px solid var(--line-2); }
+.hm-lines li:last-child { border-bottom: 1px solid var(--line-2); }
+.hm-lines .n { font-size: 14px; font-weight: 500; line-height: 34px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.hm-lines h3 { font-size: clamp(21px, 1.8vw, 26px); line-height: 34px; letter-spacing: -0.02em; }
+.hm-lines p { font-size: 18px; line-height: 29px; }
+
+/* our first product */
+.hm-first { display: flex; justify-content: space-between; align-items: center; gap: 48px; }
+.hm-words { max-width: 560px; }
+.hm-text { font-size: clamp(17.5px, 1.35vw, 19px); line-height: 1.58; max-width: 520px; margin: 28px 0; }
+.hm-panel { position: relative; overflow: hidden; flex: 0 1 600px; aspect-ratio: 600 / 440; background: #f6f1e9; display: grid; place-items: center; }
+.hm-panel::before, .hm-panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.hm-panel::before {
+  background-image: var(--grain),
+    radial-gradient(ellipse 92% 109% at 60.5% 50%, rgba(193, 91, 59, 0.2) 0%, rgba(193, 91, 59, 0.2) 30%, rgba(193, 91, 59, 0.1) 64%, transparent 100%),
+    radial-gradient(ellipse 87% 100% at -2% 169%, rgba(214, 160, 70, 0.2) 0%, rgba(214, 160, 70, 0.2) 34%, rgba(214, 160, 70, 0.1) 62%, transparent 100%);
+}
+.hm-panel::after {
+  background-image: linear-gradient(to right, rgba(43, 32, 23, 0.075) 1px, transparent 1px), linear-gradient(to bottom, rgba(43, 32, 23, 0.075) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: 24px 16px;
+  -webkit-mask-image: radial-gradient(ellipse 125% 125% at 56% 54%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
+  mask-image: radial-gradient(ellipse 125% 125% at 56% 54%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
+}
+.hm-panel img { position: relative; z-index: 1; width: 49.87%; height: auto; }
+
+/* trust */
+.hm-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: clamp(44px, 5vw, 72px) 0; }
+.hm-three > div { border-top: 1.5px solid var(--ink); padding-top: 26px; }
+.hm-three h3 { font-size: clamp(20px, 1.7vw, 24px); line-height: 32px; letter-spacing: -0.02em; margin-bottom: 12px; }
+.hm-three p { font-size: 18px; line-height: 29px; max-width: 360px; }
+
+/* the closing statement, large */
+.hm-closing .closing-in { padding: clamp(88px, 10.4vw, 150px) 24px clamp(92px, 10.8vw, 156px); }
+.hm-closing h2 { color: #f6f1e9; font-size: clamp(36px, 5.84vw, 84px); line-height: 1.048; letter-spacing: -0.04em; max-width: none; }
+.hm-closing .lede { color: rgba(246, 241, 233, 0.74); font-size: clamp(17.5px, 1.4vw, 20px); line-height: 1.55; max-width: 560px; margin-top: 30px; }
+.hm-closing .actions { margin-top: 48px; gap: 12px; }
+
+@media (max-width: 1100px) {
+  .hm-lines li { grid-template-columns: 64px minmax(0, 0.8fr) minmax(0, 1fr); column-gap: 24px; }
+}
+@media (max-width: 900px) {
+  .hm-foot, .hm-head, .hm-first { flex-direction: column; align-items: flex-start; }
+  .hm-panel { flex: none; width: 100%; max-width: 600px; }
+  .hm-three { grid-template-columns: 1fr; gap: 32px; }
+  .hm-three p { max-width: 34em; }
+}
+@media (max-width: 700px) {
+  .hm-lines li { grid-template-columns: 44px 1fr; column-gap: 0; padding: 22px 0; }
+  .hm-lines p { grid-column: 2; font-size: 16.5px; line-height: 1.6; margin-top: 4px; }
+  .hm-three p { font-size: 16.5px; line-height: 1.6; }
+}
 
 /* ---------------- home: the opening ---------------- */
 .hero .panel-in { padding-top: clamp(44px, 6vw, 84px); padding-bottom: clamp(64px, 6.4vw, 92px); }
