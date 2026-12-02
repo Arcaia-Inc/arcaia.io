@@ -46,8 +46,6 @@
   --wrap: 1240px;
   --gut: clamp(20px, 5.2vw, 80px);
   --edge: 0px;                         /* the opening band runs from edge to edge */
-  --sec: clamp(64px, 8.4vw, 112px);    /* the air above and below a section */
-  --margin: 280px;                     /* the left margin that holds a section's label */
   --head: 76px;
   --r-panel: 0px;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
@@ -89,9 +87,6 @@ p { color: var(--ink-2); }
 .lede { font-size: clamp(17.5px, 1.4vw, 19px); line-height: 1.55; max-width: 30em; }
 /* A small plain label: the name of a section, or a note under a drawing. */
 .label { font-size: 14px; font-weight: 500; color: var(--ink-3); line-height: 1.4; }
-.link { display: inline-block; font-size: 15.5px; font-weight: 500; border-bottom: 1px solid currentColor; padding: 4px 0 3px; }
-.link span { display: inline-block; transition: transform 0.3s var(--ease); }
-.link:hover span { transform: translateX(3px); }
 
 /* ---------------- buttons ---------------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-weight: 500; font-size: 15px; line-height: 1; padding: 16px 22px; border-radius: 6px; white-space: nowrap; transition: background-color 0.2s, box-shadow 0.2s, color 0.2s; }
@@ -150,24 +145,6 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
   .cta-m { display: none; }
 }
 
-/* ---------------- sections ----------------
-   A section is a .sec with a .wrap inside. Between two sections runs one hairline. A section opens with a
-   .sec-head: its label in the left margin, its title (and one sentence) beside it. What follows either runs the
-   full width or, with .in-margin, lines up with the title. */
-.sec > .wrap { padding-top: var(--sec); padding-bottom: var(--sec); }
-.sec + .sec > .wrap { border-top: 1px solid var(--line-2); }
-.sec.flush > .wrap { border-top: 0; }
-.sec-head { display: grid; grid-template-columns: var(--margin) 1fr; align-items: start; margin-bottom: 56px; }
-.sec-head .label { padding-top: 13px; }
-.sec-head h2, .sec-head .lede { grid-column: 2; max-width: 17em; }
-.sec-head .lede { max-width: 30em; margin-top: 18px; }
-.in-margin { margin-left: var(--margin); }
-@media (max-width: 900px) {
-  :root { --margin: 0px; }
-  .sec-head { display: block; margin-bottom: 32px; }
-  .sec-head .label { padding: 0 0 16px; }
-}
-
 /* ---------------- the band and its backdrop ----------------
    A band runs from edge to edge. Behind its words, three quiet layers, all drawn here with no picture file:
    a soft glow in the brand's warm colors (--gx and --gy say where its centre is), a grid of hairlines over it
@@ -193,17 +170,9 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .panel .label, .panel .updated { color: var(--ink-2); }
 .panel-in { position: relative; z-index: 1; max-width: calc(var(--wrap) + 2 * var(--gut) - 2 * var(--edge)); margin: 0 auto; padding: 0 calc(var(--gut) - var(--edge)); }
 
-/* The top of an inner page: a short band with the page's title. */
-.page-hero .panel { --gx: 82%; --gy: 30%; }
-.page-hero .panel-in { padding-top: clamp(48px, 6vw, 84px); padding-bottom: clamp(56px, 6vw, 84px); }
-.page-hero .sparki { width: 124px; height: auto; margin-bottom: 30px; }
-.page-hero h1 { margin: 18px 0 0; max-width: 14em; }
-.page-hero .lede { margin-top: 22px; }
-.page-hero .label + h1 { margin-top: 18px; }
-
 @media (max-width: 900px) {
   /* On a phone the words fill the band, so the glow sits in its top corner and the grid fades sooner. */
-  .panel, .page-hero .panel { --gx: 88%; --gy: 6%; }
+  .panel { --gx: 88%; --gy: 6%; }
   .panel::after { -webkit-mask-image: radial-gradient(ellipse 90% 60% at var(--gx) 10%, #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 84%); mask-image: radial-gradient(ellipse 90% 60% at var(--gx) 10%, #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 84%); }
 }
 
@@ -227,7 +196,6 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .closing h2 { color: #fff; font-size: clamp(30px, 3.6vw, 48px); max-width: 14em; margin: 0 auto; }
 .closing .lede { color: rgba(255, 255, 255, 0.78); margin: 20px auto 0; }
 .closing .actions { justify-content: center; margin-top: 34px; gap: 14px 28px; }
-.closing .link { color: rgba(255, 255, 255, 0.9); }
 .closing :focus-visible { outline-color: #fff; }
 
 /* ---------------- footer ---------------- */
@@ -245,14 +213,6 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
   .foot, .foot-brand { flex-direction: column; align-items: flex-start; }
   .foot-brand { gap: 14px; }
 }
-
-/* ---------------- long text (the privacy notice) ---------------- */
-.prose { max-width: 720px; margin-left: var(--margin); }
-.prose h2 { font-size: clamp(22px, 2vw, 26px); font-weight: 500; letter-spacing: -0.012em; margin: 48px 0 14px; }
-.prose h2:first-child { margin-top: 0; }
-.prose p { font-size: 17.5px; margin-bottom: 14px; }
-.prose a { text-decoration: underline; text-underline-offset: 3px; }
-.updated { font-size: 14px; color: var(--ink-3); margin-top: 18px; }
 
 /* ---------------- movement ----------------
    Nothing on a page waits to be scrolled to before it shows: the old site's rising sections (.rv) are left out, so
@@ -355,13 +315,13 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 /* The opening: shorter than the home page's. The backdrop is the home page's, cut off where this band ends, so
    its lights are placed in pixels from the top and not as a share of the band's height. */
 .pg-open .panel-in { padding-top: clamp(56px, 7.2vw, 104px); padding-bottom: clamp(40px, 4.4vw, 64px); }
-.pg-open .panel::before {
+.pg-open .panel::before, .demo .panel::before {
   background-image: var(--grain),
     radial-gradient(ellipse 38.2% 480px at 78% 261px, rgba(193, 91, 59, 0.2) 0%, rgba(193, 91, 59, 0.2) 30%, rgba(193, 91, 59, 0.1) 64%, transparent 100%),
     radial-gradient(ellipse 36% 440px at 52% 782px, rgba(214, 160, 70, 0.2) 0%, rgba(214, 160, 70, 0.2) 34%, rgba(214, 160, 70, 0.1) 62%, transparent 100%),
     radial-gradient(ellipse 27.8% 370px at 100% 749px, rgba(63, 95, 122, 0.09) 0%, rgba(63, 95, 122, 0.09) 40%, transparent 100%);
 }
-.pg-open .panel::after {
+.pg-open .panel::after, .demo .panel::after {
   -webkit-mask-image: radial-gradient(ellipse 64% 757px at var(--gx) 379px, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
   mask-image: radial-gradient(ellipse 64% 757px at var(--gx) 379px, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 82%);
 }
@@ -419,32 +379,6 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
   .pg-also { grid-template-columns: 1fr; gap: 36px; }
 }
 
-/* ---------------- three lines, each with a small sign (Security) ---------------- */
-.three > div { display: grid; grid-template-columns: 68px 300px 1fr; align-items: center; padding: 22px 0; border-top: 1px solid var(--line-2); }
-.three > div:last-child { border-bottom: 1px solid var(--line-2); }
-.three svg { width: 44px; height: 44px; padding: 11px; border-radius: 6px; background: #f4eee4; color: var(--ink); }
-.three p { font-size: 16px; }
-@media (max-width: 1000px) {
-  .three > div { grid-template-columns: 60px 1fr; align-items: start; padding: 18px 0; }
-  .three svg { grid-row: span 2; }
-  .three p { font-size: 15.5px; margin-top: 4px; }
-}
-
-/* =====================================================================================================
-   Security, Company, Demo
-   ===================================================================================================== */
-
-.aside { font-size: 15px; color: var(--ink-3); margin-top: 28px; max-width: 46em; }
-
-/* ---------------- security: how Sparki writes, three examples ---------------- */
-.writes > div { display: grid; grid-template-columns: 180px 1.25fr 1fr; gap: 10px 32px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line-2); }
-.writes > div:last-child { border-bottom: 1px solid var(--line-2); }
-.writes q { font-size: 18px; line-height: 1.45; color: var(--ink); quotes: "\201C" "\201D"; }
-.writes p { font-size: 15.5px; }
-@media (max-width: 900px) {
-  .writes > div { grid-template-columns: 1fr; padding: 20px 0; }
-}
-
 /* ---------------- company: the team ----------------
    A person shows name, role and email. The bio is folded until asked for: the browser's own details element, so it
    opens by click, Enter or Space and says "collapsed" or "expanded" to a screen reader. */
@@ -466,17 +400,20 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .person .mail { display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--line-2); padding: 4px 0 2px; }
 @media (max-width: 860px) { .people { grid-template-columns: 1fr; } }
 
-/* ---------------- demo: what happens next, beside the form ---------------- */
-.demo .panel-in { padding-top: clamp(40px, 5.4vw, 76px); padding-bottom: clamp(48px, 6vw, 88px); }
-.demo-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
-.demo-copy h1 { margin: 18px 0 0; font-size: clamp(34px, 4vw, 54px); }
-.demo-copy .lede { margin-top: 22px; }
-.expect { margin-top: 36px; border-top: 1px solid var(--ink); }
-.expect li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line-2); }
-.expect .n { font-size: 13.5px; font-weight: 500; color: var(--ink-2); padding-top: 3px; font-variant-numeric: tabular-nums; }
-.expect strong { display: block; font-weight: 500; font-size: 17px; color: var(--ink); margin-bottom: 2px; }
-.expect span { font-size: 15.5px; color: var(--ink-2); }
-.mailto { margin-top: 28px; font-size: 15px; }
+/* ---------------- demo: what happens next, beside the form (frame "Demo · 1440") ----------------
+   The form itself is as it was: only the words beside it and the band behind it follow the frame. */
+.demo .panel-in { padding-top: clamp(48px, 6.1vw, 88px); padding-bottom: clamp(56px, 7.2vw, 104px); }
+.demo-grid { display: grid; grid-template-columns: minmax(0, 524fr) minmax(0, 628fr); gap: clamp(32px, 6.1vw, 88px); align-items: start; }
+.demo-copy .label { margin-bottom: 28px; }
+.demo-copy h1 { font-size: clamp(40px, 5vw, 72px); font-weight: 500; line-height: 1.028; letter-spacing: -0.038em; text-wrap: balance; font-optical-sizing: none; }
+.demo-copy .stop { color: var(--terra); }
+.demo-copy .lede { margin-top: 28px; font-size: clamp(17.5px, 1.4vw, 20px); line-height: 1.55; max-width: 500px; }
+.expect { margin-top: 44px; border-top: 1px solid rgba(43, 32, 23, 0.16); }
+.expect li { display: grid; grid-template-columns: 56px 1fr; padding: 22px 0; border-bottom: 1px solid var(--line-2); }
+.expect .n { font-size: 14px; font-weight: 500; line-height: 26px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.expect strong { display: block; font-weight: 500; font-size: 18px; line-height: 26px; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 4px; }
+.expect span { font-size: 16.5px; line-height: 26px; color: var(--ink-2); }
+.mailto { margin-top: 28px; font-size: 15px; line-height: 24px; }
 .mailto a { text-decoration: underline; text-underline-offset: 3px; color: var(--ink); display: inline-block; padding: 4px 0; }
 .form-card { background: #fff; border: 1px solid var(--line-2); border-radius: 8px; padding: clamp(22px, 3vw, 40px); }
 .inquiry-form h2 { font-size: clamp(24px, 2.2vw, 30px); }
@@ -508,15 +445,68 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .form-done p { margin-top: 12px; font-size: 17px; }
 @media (max-width: 960px) {
   .demo-grid { grid-template-columns: 1fr; }
+  .demo-copy h1 { font-size: clamp(40px, 7.5vw, 64px); }
 }
 @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
 
-/* ---------------- demo: questions ---------------- */
-.faq { border-top: 1px solid var(--ink); }
+/* ---------------- demo: questions, beside their title ---------------- */
+.pg-first .faq { flex: 0 1 640px; min-width: 0; }
+.faq { border-top: 1.5px solid var(--ink); }
 .faq details { border-bottom: 1px solid var(--line-2); }
-.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 0; font-size: clamp(17.5px, 1.5vw, 20px); font-weight: 500; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.43; letter-spacing: -0.018em; font-weight: 500; color: var(--ink); font-optical-sizing: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ""; width: 13px; height: 13px; flex: none; background: linear-gradient(var(--ink), var(--ink)) center / 13px 1.5px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1.5px 13px no-repeat; transition: transform 0.3s var(--ease); }
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { padding: 0 0 24px; max-width: 44em; font-size: 16.5px; }
+.faq details p { padding: 0 0 26px; max-width: 560px; font-size: 16.5px; line-height: 26px; }
 .faq details a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .pg-first .faq { flex: none; width: 100%; } }
+
+/* ---------------- Security and Privacy, from the Figma frames "Security · 1440" and "Privacy · 1440" ----------------
+   The same pieces as the other pages (.pg-open, .hm-sec, .hm-three, .hm-closing). What is their own: */
+
+/* four things side by side, each under an ink line (your clients' information) */
+.pg-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-top: clamp(44px, 5vw, 72px); }
+.pg-four > div { border-top: 1.5px solid var(--ink); padding-top: 24px; }
+.pg-four h3 { font-size: 22px; line-height: 30px; letter-spacing: -0.02em; margin-bottom: 10px; }
+.pg-four p { font-size: 16.5px; line-height: 26px; }
+.aside { font-size: 15px; line-height: 24px; color: var(--ink-3); margin-top: 40px; max-width: 720px; }
+.hm-three:last-child { margin-bottom: 0; }
+.hm-closing .lede.long { max-width: 640px; }
+
+/* how Sparki writes: three examples, each a row between hairlines: its kind, the words, why */
+.writes { margin-top: clamp(44px, 5vw, 72px); }
+.writes > div { display: grid; grid-template-columns: 200px 580px 1fr; align-items: start; padding: 36px 0; border-top: 1px solid var(--line-2); }
+.writes > div:last-child { border-bottom: 1px solid var(--line-2); }
+.writes .label { margin: 0; line-height: 32px; }
+.writes q { font-size: clamp(20px, 1.7vw, 24px); font-weight: 500; line-height: 1.334; letter-spacing: -0.02em; color: var(--ink); max-width: 520px; quotes: "\201C" "\201D"; font-optical-sizing: none; }
+.writes p { font-size: 18px; line-height: 29px; }
+
+/* the privacy notice: each part a row, its heading beside its text */
+.hm-foot p.updated { font-size: 16px; line-height: 24px; }
+.pg-notice > .wrap { padding-top: clamp(56px, 6.7vw, 96px); }
+.pg-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 720px); column-gap: 80px; padding: 48px 0; border-top: 1px solid var(--line-2); }
+.pg-row:last-child { border-bottom: 1px solid var(--line-2); }
+.hm-sec .pg-row h2 { font-size: clamp(22px, 2vw, 28px); line-height: 1.286; letter-spacing: -0.022em; max-width: 420px; }
+.pg-row p { font-size: 18px; line-height: 29px; }
+.pg-row p + p { margin-top: 16px; }
+.pg-row a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .pg-four { grid-template-columns: repeat(2, 1fr); }
+  .writes > div { grid-template-columns: 140px minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 28px; }
+}
+@media (max-width: 900px) {
+  .pg-row { grid-template-columns: 1fr; row-gap: 14px; padding: 36px 0; }
+  .pg-row p { font-size: 16.5px; line-height: 1.6; }
+}
+@media (max-width: 700px) {
+  /* a heading's chosen line break is for a wide screen; on a phone the lines find their own, evenly */
+  .hm-sec h2:not(.hm-big) br { display: none; }
+  .hm-sec h2:not(.hm-big) { text-wrap: balance; }
+  .writes > div { grid-template-columns: 1fr; row-gap: 8px; padding: 26px 0; }
+  .writes .label { line-height: 20px; }
+  .writes p { font-size: 16.5px; line-height: 1.6; }
+}
+@media (max-width: 560px) {
+  .pg-four { grid-template-columns: 1fr; gap: 32px; }
+}
