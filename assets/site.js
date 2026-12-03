@@ -1,6 +1,5 @@
-// The script every page uses. No tracking and no cookies. It sends links to the old site's sections to their new
-// places, opens the phone menu, and sends the demo request form to Murphy and Leon. The home page's own piece,
-// the four-click miniature, is in home.js.
+// The script every page uses, and the site's only script. No tracking and no cookies. It sends links to the old
+// site's sections to their new places, opens the phone menu, and sends the demo request form to Murphy and Leon.
 
 // Where the form is sent: the Google Apps Script web app in Arcaia's Google Workspace, which emails both founders.
 // While it's empty, the form opens the visitor's own email app with the request filled in instead.

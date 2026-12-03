@@ -20,14 +20,14 @@ Each thing is said once, on the page it belongs to.
 
 | Page | What it is |
 |---|---|
-| `index.html` | Home, about five laptop screens: the opening ("Arcaia's first product", Sparki's logo as the title, what it is, and one drawn sheet of a sample case), "Prepare a case in four clicks" (a working miniature of Sparki with a fictional sample case: drag the files in, and it times you), the six steps on one line, one figure (Sparki's estimate of the time given back, labelled as an estimate), three lines on trust, a short statement of the company, and the closing invitation |
-| `product.html` | Sparki, the product, in detail: the six steps, each with a drawn card, then "Around the case", a list of what else is built in |
+| `index.html` | Home, the company's page: the opening ("AI carries the work. People decide." and what Arcaia builds), "What we believe" (five lines), "Our first product" (Sparki in words, beside its logo), three lines on trust, and the closing invitation |
+| `product.html` | Sparki, the product: the opening, the six steps as rows of words (`#features`), then "Everything around the case", eight things that are built in (the first is `#clients`) |
 | `security.html` | Security and trust: your clients' information, where Sparki stops, how Sparki writes |
-| `company.html` | The company: what Arcaia builds, what we believe, where we start, and the team. This is the only place the team's bios live; each is folded behind "Read bio" |
+| `company.html` | The company: "The people behind Arcaia.", the team (`#founders`; the only place the team's bios live, each folded behind "Read bio"), and Sparki as the first product |
 | `demo.html` | Request a demo: what happens next, the form, and four questions |
 | `privacy.html` | Privacy notice |
 
-`how-it-works.html` is not a page of its own: it forwards to the home page's "How Sparki works" section, because the
+`how-it-works.html` is not a page of its own: it forwards to the Sparki page's six steps, because the
 company's email signatures link to `arcaia.io/how-it-works`. `sitemap.xml` lists the six pages and `robots.txt` points
 to it. Each page names its own address at arcaia.io in a canonical link and in its sharing tags; change all three
 places if a page is ever renamed.
@@ -43,8 +43,7 @@ exist.
 | File | What it is |
 |---|---|
 | `assets/site.css` | The one stylesheet: values, type, buttons, header, sections, the band and its backdrop, the closing band, footer, then each page's own pieces under its own heading |
-| `assets/site.js` | The script every page uses: old links sent to their new places, the phone menu, the demo request form. No tracking |
-| `assets/home.js` | The home page's four-click miniature. No tracking, nothing sent anywhere: the sample case lives only in the page |
+| `assets/site.js` | The site's only script, on every page: old links sent to their new places, the phone menu, the demo request form. No tracking |
 | `assets/brand/` | The Arcaia logo and the Sparki logo as vector files, copied unchanged from their logo kits (see below) |
 | `assets/og.jpg` | The picture shown when the link is shared (1200 by 630) |
 | `assets/fonts/` | Inter, served from the site itself (SIL Open Font License; the license text is beside the font) |
@@ -60,16 +59,14 @@ mark no smaller than 16px.
 - `arcaia-logo-horizontal-light.svg` is for dark backgrounds. No page uses it today.
 - `arcaia-mark-daylight.svg` and `arcaia-mark-light.svg` are the mark alone, for light and dark backgrounds (the
   light one is on the demo form's thank-you).
-- `sparki-lockup-light.svg` (the title of the home page's opening, and at the top of the Product page), `sparki-monogram-dark.svg` (in the home
-  page's miniature) and `sparki-lockup-dark.svg` are the product's logo, copied unchanged from the Sparki logo packet.
+- `sparki-lockup-light.svg` (beside "Our first product" on the home page, and at the top of the Sparki page), `sparki-monogram-dark.svg`
+  and `sparki-lockup-dark.svg` (no page uses these two today) are the product's logo, copied unchanged from the Sparki logo packet.
   Its rules: dark files on dark backgrounds, light files on light; never retype or recolour; the lockup no narrower
   than 100px. The site's own header, footer, icons and sharing picture stay Arcaia's.
 - `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are the kit's small-size cut of the mark.
 
 ## Pictures
-The site carries no photograph and no screenshot of the product. What Sparki does is shown in drawn sheets and cards,
-written in HTML, with a fictional sample case (Whitfield & Reyes Castillo), and labelled as illustrations.
-The product's screens are still changing, so a picture of them would date the site.
+The site carries no picture of the product at all: no screenshot, no drawing of a screen, no sample case and no sample person's name. The pages say in words what Sparki does. The only pictures are the logos and the sharing picture (`assets/og.jpg`: the home page's opening, made in the Figma file "Arcaia website").
 
 ## Preview on this Mac
 ```bash
@@ -79,19 +76,18 @@ Then open http://127.0.0.1:4100 in Chrome. Press Ctrl+C in Terminal to stop.
 
 ## Wording rules
 Written for law firms only, in the packet's voice: calm, precise, warm, confident. It sells what the attorney gets
-(time, fewer hands needed, accuracy, deadlines kept, one place for the firm) and shows the product working. Say
+(time, fewer hands needed, accuracy, deadlines kept, one place for the firm), in words. Say
 "AI case workspace", "verified and sourced", "ready for attorney review", "more cases without more hires". Never
 "robot lawyer", "replaces your staff", "guaranteed approval", "instant visa" or "eligibility score". Neutral words:
 never eligible, ineligible, approve, deny or "should file", and never "compliant" or a certification. No customer
-counts, results, testimonials or claims that aren't true; the only figures are a fictional sample case's own and
-Sparki's estimate of paralegal time, labelled as an estimate. The security page states only what the privacy notice
+counts, results, figures, testimonials or claims that aren't true. The security page states only what the privacy notice
 and the firm agreement already promise. Sparki never gives legal advice; the footer says Arcaia isn't a law firm. The company's own page may say what
 Arcaia builds more widely, but claims no product or customer that doesn't exist.
 Headlines and buttons in sentence case; the company wordmark always lowercase.
 
 The register is an established company's: plain statements, no slogans or wordplay, no exclamation marks. A
 headline says the thing itself ("Sparki", "Security and trust", "See Sparki at work."). Buttons say what they do,
-without arrows ("Request a demo", "Learn more"). Arcaia is always the company and Sparki always a product of it:
+without arrows ("Request a demo", "Explore Sparki"). Arcaia is always the company and Sparki always a product of it:
 "Arcaia's first product", never "Sparki by Arcaia" as the site's name.
 
 ## The demo request form
@@ -110,13 +106,14 @@ band; terracotta stays rare: it marks the places a person must act. One backdrop
 closing band, drawn in the stylesheet with no picture file: a faint grid of hairlines under a soft warm glow, with a
 fine grain. It is kept faint on purpose (lines at about 7%), fades out toward the band's edges, and never sits behind
 text as a pattern to look at. Nothing rises into
-view as the page scrolls; the only movement is inside the four-click miniature, and visitors who ask for less motion
-get it without animation.
+view as the page scrolls; the few small movements (a button, the menu, a bio's mark) stop for visitors who ask for
+less motion.
 
+A new look is settled in the Figma file "Arcaia website" first, one frame per page, and then built as the frame shows.
 To change a page, keep to `assets/site.css`'s values (its colors, sizes and spacing) and its shared pieces; a page's
 own pieces go under that page's heading in the same file.
 
-On phones the menu becomes a full-screen sheet (the page behind it can't be reached while it is open), the four-click
-miniature shows one step at a time, and form fields use 16px text (so iPhone doesn't zoom in). Every page works by
+On phones the menu becomes a full-screen sheet (the page behind it can't be reached while it is open), and form
+fields use 16px text (so iPhone doesn't zoom in). Every page works by
 keyboard alone: a skip link first, a visible focus mark on every stop, bios and questions that open with Enter or
 Space.
