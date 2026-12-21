@@ -5,7 +5,7 @@
 // While it's empty, the form opens the visitor's own email app with the request filled in instead.
 const INQUIRY_ENDPOINT =
   "https://script.google.com/macros/s/AKfycbyax7s4-FwY9X4KJt0L1SY9w_f7TtKAqBSMyNi2GweoE8VcLxGV4SzOjEIle9dUUkvNLQ/exec";
-const INQUIRY_EMAILS = "murphy@arcaia.io,leon.li@arcaia.io";
+const INQUIRY_EMAILS = "murphy@arcaia.io";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const page = document.body.dataset.page;
