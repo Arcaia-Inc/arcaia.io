@@ -216,7 +216,7 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 
 /* ---------------- movement ----------------
    Nothing on a page waits to be scrolled to before it shows: the old site's rising sections (.rv) are left out, so
-   the class does nothing here. The few movements that remain (a button, the menu, a folded bio's mark) stop for a
+   the class does nothing here. The few movements that remain (a button, the menu, a folded question's mark) stop for a
    visitor who asked for less motion. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -327,7 +327,7 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 }
 .pg-open .sparki { width: 150px; height: auto; margin-bottom: 28px; }
 .pg-open .label { margin-bottom: 28px; }
-/* The longer of the two titles ("The people behind Arcaia.") is 11.5 ems wide: both stay on one line down to a tablet. */
+/* A page's title is sized so that the longest one stays on one line down to a tablet. */
 .pg-open h1 { font-size: clamp(40px, calc((100vw - 2 * var(--gut)) / 11.9), 104px); font-weight: 500; line-height: 1; letter-spacing: -0.042em; font-optical-sizing: none; }
 .pg-open .stop { color: var(--terra); }
 .pg-open .hm-foot { margin-top: clamp(36px, 3.9vw, 56px); }
@@ -348,10 +348,6 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
 .pg-also > div { border-top: 1.5px solid var(--ink); padding-top: 24px; }
 .pg-also dt { font-size: 22px; font-weight: 500; line-height: 30px; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 10px; font-optical-sizing: none; }
 .pg-also dd { font-size: 16.5px; line-height: 26px; color: var(--ink-2); }
-
-/* the team, directly under the page's title; its entries are styled further down (.people, .person) */
-.pg-team > .wrap { padding-top: clamp(64px, 7.8vw, 112px); }
-.pg-team h2.label { font-size: 14px; line-height: 1.4; letter-spacing: 0; margin-bottom: 40px; }
 
 /* the first product, on the Company page: its name beside who it is for */
 .pg-first { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; }
@@ -379,26 +375,6 @@ nav.main .btn { padding: 12px 18px; font-size: 14.5px; }
   .pg-also { grid-template-columns: 1fr; gap: 36px; }
 }
 
-/* ---------------- company: the team ----------------
-   A person shows name, role and email. The bio is folded until asked for: the browser's own details element, so it
-   opens by click, Enter or Space and says "collapsed" or "expanded" to a screen reader. */
-.people { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(40px, 6vw, 96px); border-top: 1px solid var(--ink); }
-.person { padding: 30px 0 32px; border-bottom: 1px solid var(--line-2); }
-.person h3 { font-size: clamp(22px, 2vw, 26px); letter-spacing: -0.012em; }
-.person .role { margin: 6px 0 12px; }
-.person p.bio { font-size: 16.5px; max-width: 32em; }
-.person .bio-more { max-width: 32em; }
-.person .bio-more summary { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; cursor: pointer; list-style: none; font-size: 15px; font-weight: 500; color: var(--ink); }
-.person .bio-more summary::-webkit-details-marker { display: none; }
-.person .bio-more .when-open, .person .bio-more[open] .when-closed { display: none; }
-.person .bio-more[open] .when-open { display: inline; }
-.person .bio-more .mark { position: relative; flex: none; width: 11px; height: 11px; }
-.person .bio-more .mark::before, .person .bio-more .mark::after { content: ""; position: absolute; left: 0; top: 5px; width: 11px; height: 1.5px; background: var(--ink); transition: transform 0.3s var(--ease); }
-.person .bio-more .mark::after { transform: rotate(90deg); }
-.person .bio-more[open] .mark::after { transform: rotate(0deg); }
-.person .bio-more p.bio { margin-top: 10px; }
-.person .mail { display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--line-2); padding: 4px 0 2px; }
-@media (max-width: 860px) { .people { grid-template-columns: 1fr; } }
 
 /* ---------------- demo: what happens next, beside the form (frame "Demo · 1440") ----------------
    The form itself is as it was: only the words beside it and the band behind it follow the frame. */

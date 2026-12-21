@@ -1,7 +1,7 @@
 // The script every page uses, and the site's only script. No tracking and no cookies. It sends links to the old
-// site's sections to their new places, opens the phone menu, and sends the demo request form to Murphy and Leon.
+// site's sections to their new places, opens the phone menu, and sends the demo request form to Arcaia.
 
-// Where the form is sent: the Google Apps Script web app in Arcaia's Google Workspace, which emails both founders.
+// Where the form is sent: the Google Apps Script web app in Arcaia's Google Workspace, which emails Arcaia.
 // While it's empty, the form opens the visitor's own email app with the request filled in instead.
 const INQUIRY_ENDPOINT =
   "https://script.google.com/macros/s/AKfycbyax7s4-FwY9X4KJt0L1SY9w_f7TtKAqBSMyNi2GweoE8VcLxGV4SzOjEIle9dUUkvNLQ/exec";
@@ -14,9 +14,9 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // Links to the old site's sections still land in the right place.
 const moved = {
-  "#demo": "demo.html", "#team": "company.html#founders", "#faq": "demo.html#faq", "#inside": "product.html", "#tour": "#try",
+  "#demo": "demo.html", "#team": "company.html", "#faq": "demo.html#faq", "#inside": "product.html", "#tour": "#try",
   // sections that left the home page in the November 2026 redesign
-  "#people": "company.html#founders", "#why": "product.html", "#workspace": "product.html",
+  "#people": "company.html", "#why": "product.html", "#workspace": "product.html",
 };
 if (page === "index" && moved[location.hash]) location.replace(moved[location.hash]);
 
@@ -89,7 +89,7 @@ if (form) {
     if (byEmail) {
       done.querySelector("h2").textContent = "Almost done: your email is ready to send.";
       done.querySelector("p").textContent =
-        "Your email app has opened with your request filled in. Press Send, and Murphy or Leon will reply personally.";
+        "Your email app has opened with your request filled in. Press Send, and we'll reply personally.";
     }
     form.hidden = true;
     done.hidden = false;

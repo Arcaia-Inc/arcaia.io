@@ -23,7 +23,7 @@ Each thing is said once, on the page it belongs to.
 | `index.html` | Home, the company's page: the opening ("AI carries the work. People decide." and what Arcaia builds), "What we believe" (five lines), "Our first product" (Sparki in words, beside its logo), three lines on trust, and the closing invitation |
 | `product.html` | Sparki, the product: the opening, the six steps as rows of words (`#features`), then "Everything around the case", eight things that are built in (the first is `#clients`) |
 | `security.html` | Security and trust: your clients' information, where Sparki stops, how Sparki writes |
-| `company.html` | The company: "The people behind Arcaia.", the team (`#founders`; the only place the team's bios live, each folded behind "Read bio"), and Sparki as the first product |
+| `company.html` | The company: "About Arcaia.", what Arcaia builds, and Sparki as the first product. The site names no founder or team member |
 | `demo.html` | Request a demo: what happens next, the form, and four questions |
 | `privacy.html` | Privacy notice |
 
@@ -36,7 +36,7 @@ Every page carries the same header (Arcaia's logo, Sparki, Security, Company, Re
 written out in each file, so change all six when you change one. In the header the menu button comes before the menu
 itself, so that on a phone the next Tab after opening it goes into the menu. Links to the old site's sections (`/#demo`,
 `/#team`, `/#faq`, `/#inside`, `/#tour`, `/#people`, `/#why`, `/#workspace`) are sent to their new places by
-`assets/site.js`; `company.html#founders`, `product.html#features`, `product.html#clients` and `demo.html#faq` still
+`assets/site.js`; `product.html#features`, `product.html#clients` and `demo.html#faq` still
 exist.
 
 ## Files
@@ -93,7 +93,7 @@ without arrows ("Request a demo", "Explore Sparki"). Arcaia is always the compan
 ## The demo request form
 "Request a demo" leads to `demo.html`, a short form (name, work email, law firm, role, attorneys at the firm, optional
 phone and message, and a tick confirming a law firm). `assets/site.js` posts it to `INQUIRY_ENDPOINT`, a Google Apps
-Script web app in Arcaia's Google Workspace that emails both founders, with Reply going to the visitor. While
+Script web app in Arcaia's Google Workspace that emails Arcaia, with Reply going to the visitor. While
 `INQUIRY_ENDPOINT` is empty, the form opens the visitor's own email app with the request filled in instead. A hidden
 field and the time the page was opened keep out most automated spam. The privacy page says what the form collects;
 keep it in step with the form's fields.
@@ -106,7 +106,7 @@ band; terracotta stays rare: it marks the places a person must act. One backdrop
 closing band, drawn in the stylesheet with no picture file: a faint grid of hairlines under a soft warm glow, with a
 fine grain. It is kept faint on purpose (lines at about 7%), fades out toward the band's edges, and never sits behind
 text as a pattern to look at. Nothing rises into
-view as the page scrolls; the few small movements (a button, the menu, a bio's mark) stop for visitors who ask for
+view as the page scrolls; the few small movements (a button, the menu, a question's mark) stop for visitors who ask for
 less motion.
 
 A new look is settled in the Figma file "Arcaia website" first, one frame per page, and then built as the frame shows.
@@ -115,5 +115,5 @@ own pieces go under that page's heading in the same file.
 
 On phones the menu becomes a full-screen sheet (the page behind it can't be reached while it is open), and form
 fields use 16px text (so iPhone doesn't zoom in). Every page works by
-keyboard alone: a skip link first, a visible focus mark on every stop, bios and questions that open with Enter or
+keyboard alone: a skip link first, a visible focus mark on every stop, questions that open with Enter or
 Space.
